@@ -1,0 +1,1827 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[letterpaper,left=1.5in,right=1.5in,bottom=1.7in,top=1.7in,includefoot]{geometry}
+\oddsidemargin=-.1in
+\evensidemargin=-.1in
+\textwidth=6.6in
+\topmargin=-.5in
+\textheight=9.1in
+\usepackage{amsmath,amssymb,mathtools,array,booktabs,graphicx,enumitem,microtype}
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Andrei Churakov}}
+
+\setlist{itemsep=0pt,topsep=2pt}
+\sloppy
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Conj}{Conj}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ret}{Ret}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Adj}{Adj}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\normal}{\trianglelefteq}
+\newcommand{\ncl}[2]{\langle\!\langle #1\rangle\!\rangle_{#2}}
+\newcommand{\qid}{\mathsf K}
+\numberwithin{equation}{section}
+\begin{document}
+\title{On the augmentation conjecture for quandle rings}
+\author{Andrei Churakov}
+\address{Laboratory for Continuous Mathematical Education, 41G Rizhsky Avenue, Saint-Petersburg, Russia}
+\email{achurakovski@gmail.com}
+\def\paperkeywords{quandle, quandle ring, idempotent, augmentation ideal, inner automorphism group, Klein quartic}
+\hypersetup{pdftitle={On the augmentation conjecture for quandle rings},pdfkeywords={\paperkeywords}}
+\begin{abstract}
+Elhamdadi, Nunez and Singh conjectured that every nonzero idempotent in an integral quandle ring has augmentation one. We construct an idempotent of augmentation zero on the 24 vertices of the Klein quartic triangulation and classify the nonzero integral idempotents of this six-term form for transvection quandles over fields of characteristic different from two. Pairs of faces with a common stabilizer give 28 lines of integral idempotents of augmentation zero. For transvection quandles over finite fields of order $q\equiv7\pmod{12}$, differences of sums over cubic cosets span a subring of rank two whose nonzero idempotents are the solutions of a linear Diophantine equation. This gives examples in characteristics $19$ and $67$. The conjecture holds on a class of twelve five-cycles in $A_5$ and fails when the double transpositions are adjoined. Both quandles have inner group $A_5$. We also construct two connected faithful quandles with isomorphic inner groups for which the conjecture has opposite answers. Finally, we prove the conjecture whenever the inner group has no nontrivial perfect normal subgroup finitely normally generated in it. This includes locally solvable inner groups and, by Stein's theorem, all finite latin quandles.
+
+\par\smallskip\noindent\textit{Keywords.} \paperkeywords.
+\end{abstract}
+\maketitle
+
+% раскраски узлов, квандловые кольца, гипотеза Капланского, гипотеза об аугментации, свойство K(Q)
+\section{Introduction}
+Joyce and Matveev independently associated a quandle to an oriented knot \cite{Joyce,Matveev}. The arcs of a knot diagram give generators. At a crossing with over-arc $y$, the two under-arcs are related by $x\mapsto R_y(x)=x*y$ or by its inverse, according to the sign of the crossing. The three quandle axioms express precisely what is needed to carry arc labels through the three Reidemeister moves: $x*x=x$ at a curl, invertibility of $R_y$ at a cancelling pair of crossings, and $(x*y)*z=(x*z)*(y*z)$ at the third move. Colourings of the diagram by a quandle $Q$ are thus homomorphisms from the knot quandle to $Q$. For finite $Q$ their number is a knot invariant.
+
+For $Q=\Z/3\Z$ with $x*y=2y-x$, a braid crossing sends $(x,y)$ to $(y,2y-x)$, adding $y-x$ to both labels. Three crossings restore the initial pair, so their closure, the trefoil, has nine $Q$-colourings. The unknot has three.
+
+Bardakov, Passi and Singh introduced the integral quandle ring $\Z[Q]$ by extending the operation of $Q$ bilinearly \cite{BPS}. The powers of the augmentation ideal $\Delta(Q)$ already detect features of the quandle operation. For example, Bardakov, Passi and Singh proved that $\Delta(Q)^2=0$ if and only if $x*y=x$ for all $x,y\in Q$ \cite[Theorem~3.5]{BPS}. There is also a direct reason to study idempotents. Each $x\in Q$ satisfies $x^2=x$ in the ring, so its image under any ring homomorphism must again be an idempotent. When a set of idempotents forms a quandle under multiplication, its elements can themselves serve as colours. Elhamdadi, Nunez and Singh used this observation to refine link-colouring invariants \cite{ENS}.
+
+Kaplansky's idempotent conjecture for group algebras of torsion-free groups over a field asks whether $0$ and $1$ are the only idempotents \cite{Kap}. In a quandle ring the corresponding question is whether the elements of $Q$ exhaust the nonzero idempotents. For semi-latin quandles, namely those with injective left translations, Elhamdadi, Nunez, Singh and Swain conjectured that every nonzero integral idempotent is a basis element \cite[Conjecture~3.10]{ENSS}. Jab{\l}onowski constructed a non-basis idempotent in the ring of the Alexander quandle $\operatorname{Aff}(\mathbb Z/37,18)$. Its augmentation is~$1$ \cite[Theorem~5.1]{Jab}. For the related question concerning zero divisors in quandle rings, see \cite[Conjecture~3.15]{BPSzero}.
+
+Sangare and Ta proved that, for a commutative quandle $Q$ with a total
+order preserved by every right translation, all nonzero idempotents of
+$k[Q]$ are basis elements whenever $k$ is an integral domain of
+characteristic different from $2$ \cite[Theorem~3.8]{ST}.
+In particular, their theorem excludes nonzero idempotents of augmentation
+zero over $\Z$ for this ordered class.
+
+For $u\in\Z[Q]$, write $u=\sum_{x\in Q}u_x\,x$, where $u_x$ is the coefficient of the basis element $x$. The sum $\varepsilon(u)=\sum_{x\in Q}u_x$ defines a homomorphism $\varepsilon:\Z[Q]\to\Z$, called the augmentation. If $u^2=u$, then $\varepsilon(u)^2=\varepsilon(u)$, so $\varepsilon(u)\in\{0,1\}$. Can $u\ne0$ and $\varepsilon(u)=0$ hold simultaneously? Elhamdadi, Nunez and Singh proposed the following answer \cite[Conjecture~6.2]{ENS}. The same expectation appears in \cite[Section~7, item~1]{ENSS}.
+
+\par\smallskip\noindent\textbf{Augmentation conjecture.}
+For every quandle $Q$, each nonzero idempotent of $\Z[Q]$ has augmentation~$1$.
+\par\smallskip
+In view of the analogy with Kaplansky's conjecture, we denote this assertion for a fixed quandle $Q$ by
+\begin{equation}\label{eq:K}
+ \qid(Q):\qquad u\in\ker\varepsilon,\quad u^2=u\quad\Longrightarrow\quad u=0 .
+\end{equation}
+In 2026 Ta restated the conjecture as Conjecture~1.2 and proved it for medial quandles and, more generally, for quandles some finite iterate of whose retract is medial. His theorem also determines the integral domains over which this assertion holds for that entire class \cite[Theorem~6.7]{Ta}. 
+
+Bardakov and Elhamdadi singled out finite latin quandles in \cite[Conjecture~2.2]{BE}. Part~(1) asks whether every nonzero idempotent is a basis element. Jab{\l}onowski's example gives a negative answer, since $18$ and $1-18$ are both units modulo $37$. Part~(2) asks whether every nonzero idempotent has augmentation one. We prove this for finite semi-latin quandles in Corollary~\ref{grp:latin}. Such a quandle is latin by finiteness. Its displacement group is solvable by Stein's theorem \cite{Stein,BS}, and the quotient of the inner group by the displacement group is cyclic. The assertions about basis elements for semi-latin quandles and about augmentation for general quandles also appear in \cite[Conjectures~12.19 and~12.41]{BES}.
+
+\subsection{Main results}
+In Section~\ref{sec:klein} we disprove the general augmentation conjecture. Consider the quandle
+\[
+ Q_{24}=(\F_7^2\setminus\{0\})/\{\pm1\},\qquad
+ [v]*[w]=[v+\det(v,w)w].
+\]
+Write $a=(1,0)$ and $b=(0,1)$. In $\Z[Q_{24}]$ the symbol $[a+b]$ denotes one basis element, while $[a]+[b]$ is the sum of two. The element
+\[
+ [a]+[b]+[a+b]-[3a]-[3b]-[3(a+b)]
+\]
+is an idempotent of augmentation zero (Theorem~\ref{thm:klein-idem}). The positive terms are the vertices of a face $F$ of the regular triangulation of the Klein quartic. The negative partner of $x\in F$ is the unique vertex $\beta x$ satisfying $R_{\beta x}=R_x^2$. Each of the 56 faces gives an idempotent in this way. A face stabilizer fixes one further face. The two idempotents $u,v$ satisfy $uv=u$ and $vu=v$, giving the line $(1-s)u+sv$, $s\in\Z$. For independent $v,w$ over a field $E$ of characteristic different from two, put $S_c=[cv]+[cw]+[c(v+w)]$ for $c\in E^\times$. Proposition~\ref{prop:six-rigidity} shows that $S_1-S_c$ is a nonzero idempotent precisely when $\operatorname{char}E=7$, $\det(v,w)=\pm1$ and $c=\pm3$.
+
+For every prime power $q\equiv7\pmod{12}$, the three cosets of the nonzero cubes in $\F_q^\times$ partition the classes $[(x,y)]$ with $xy\ne0$ according to which coset contains $xy$. Differences of the three corresponding sums span a rank-two subring $V$ of the augmentation ideal. Proposition~\ref{fam:nineteen} computes a homomorphism $\ell:V\to\Z$ of additive groups for which $uv=\ell(v)u$. Thus the nonzero idempotents in $V$ are precisely the integral solutions of $\ell(v)=1$. This gives lines of idempotents for $q=19$ and $67$. For $q=31$ one has $\ell(V)=5\Z$. In this case $V$ contains no nonzero integral idempotent, and extending coefficients to $\Z[1/5]$ gives one. Extending the prime fields gives four infinite families of finite connected counterexamples, with right translations of orders $7,19,67$ for the transvection quandles and $4$ for the trace-three matrix quandles.
+
+Can one characterize the quandles satisfying $\qid(Q)$ in terms of the abstract group $\Inn(Q)$? Nonisomorphic quandles can have isomorphic inner groups. For example, the formula for the inner group of a dihedral quandle \cite[Theorem~2.3]{EMR} gives $\Inn(R_3)\cong\Inn(R_6)\cong S_3$. A connected quandle can be recovered from a transitive permutation group $G$ together with an element of the centre of a point stabilizer whose conjugates generate $G$ \cite{HSV}. Surjections inducing an isomorphism of inner groups are studied in \cite{Braun}; for faithful quandles a description using conjugation-invariant generating sets is given in \cite{Tada}. In Section~\ref{sec:inn-independence} we exhibit a pair in $\Conj(A_5)$. A single class $C$ of 5-cycles satisfies $\qid(C)$. If $D$ denotes the class of double transpositions, then $\qid(C\cup D)$ fails, although both inner groups are isomorphic to $A_5$.
+
+The quandle $C\cup D$ has two orbits. Theorem~\ref{thm:connected-pair} gives two \emph{connected} faithful quandles with the same inner group and different answers to the augmentation question. The examples are countably infinite and finitely generated. Their common group has a normal subgroup consisting of finitely supported functions on an ordered set. In one conjugacy class every right translation moves the indices forward, which forces the coefficients of an idempotent of augmentation zero to vanish. The other class contains a copy of $Q_{24}$.
+
+For a prescribed group $G$, $\qid$ holds for \emph{every} quandle with inner group $G$ if and only if it holds for $\Conj(G)$ (Theorem~\ref{thm:universal}). If $A$ is an abelian normal subgroup of $G$, Theorem~\ref{grp:abelian} shows that
+\[
+ \qid(\Conj(G/A))\quad\Longrightarrow\quad\qid(\Conj(G)).
+\]
+If a nonzero idempotent of augmentation zero in $\Z[Q]$ has support of size $m$, then $\Inn(Q)$ has a nontrivial perfect normal subgroup normally generated in $\Inn(Q)$ by at most $m-1$ elements (Corollary~\ref{grp:main}). Consequently, local solvability of $\Inn(Q)$ suffices for $\qid(Q)$. In Section~\ref{sec:scope} we show that over $\Z$ this includes Ta's integral conclusion and applies also to quandles none of whose iterated retracts is medial. The same section gives a counterexample in which every right translation has infinite order. Whether the entire inner group can be torsion-free is a further question.
+
+The condition on the inner group has an explicit form for latin Alexander
+quandles. Let $M$ be an abelian group and let $\varphi\in\Aut(M)$ with
+$1-\varphi\in\Aut(M)$. For $X=\operatorname{Alex}(M,\varphi)$, whose operation
+is $x*y=\varphi(x)+(1-\varphi)(y)$, Bardakov and Sangare proved
+\cite[Theorem~3.2]{BardakovSangare} that
+\[
+ \Inn(X)\cong M\rtimes\langle\varphi\rangle.
+\]
+Both $M$ and
+$\langle\varphi\rangle$ are abelian, so this group is metabelian.
+Proposition~\ref{grp:local} therefore gives $\qid(X)$, with no finiteness
+assumption on $M$. These quandles are medial, so this augmentation
+conclusion is also covered by Ta's theorem cited above.
+% правые трансляции, идеал аугментации, суммы коэффициентов по орбитам, квандл сопряжения, ретракт
+\section{Preliminaries}\label{sec:prelim}
+\subsection{Quandles, right translations and the augmentation ideal}
+A quandle is a nonempty set $Q$ with a binary operation $*$ satisfying the following conditions. First, $x*x=x$ for all $x$. Second, for each $y$ the right translation $R_y:x\mapsto x*y$ is a bijection. Third, for $x,y,z\in Q$,
+\[
+ (x*y)*z=(x*z)*(y*z).
+\]
+The last identity says that $R_z$ is an automorphism of $Q$. The group $\Inn(Q)=\langle R_y:y\in Q\rangle$ acts on the left; products of permutations are composed from right to left. In particular, $gR_yg^{-1}=R_{g(y)}$ for $g\in\Inn(Q)$. We call $Q$ connected if this action is transitive and faithful if the map $y\mapsto R_y$ is injective. A subquandle is a nonempty subset closed under $R_y$ and $R_y^{-1}$ for every $y$ in the subset.
+
+Following \cite{BPS}, we use $x$ both for a point of $Q$ and for the corresponding basis element of the free abelian group $\Z[Q]$. The quandle operation gives the multiplication of the ring, and the sum of the coefficients gives its augmentation:
+\[
+ \Big(\sum_x u_x\,x\Big)\Big(\sum_y v_y\,y\Big)
+    =\sum_{x,y} u_x v_y\,(x*y), \qquad
+ \varepsilon\Big(\sum_x u_x\,x\Big)=\sum_x u_x .
+\]
+All sums have finite support. Multiplication need not be associative. The formula gives $\varepsilon(uv)=\varepsilon(u)\varepsilon(v)$, so its kernel $\Delta(Q)$ is an ideal. A quandle homomorphism $f:Q\to P$ extends by linearity to a ring homomorphism $f_*:\Z[Q]\to\Z[P]$ preserving augmentation. The inclusion of a subquandle induces an injection of rings, since distinct points remain distinct basis elements. Thus $\qid(Q)$ implies $\qid(P)$ for every subquandle $P\subseteq Q$.
+
+For an orbit $O$ of a subgroup of $\Inn(Q)$, write $\lambda_O(u)=\sum_{x\in O}u_x$.
+
+\begin{lemma}\label{pr:orbit}
+Let $u=\sum_x u_x\,x$ be a nonzero idempotent of augmentation zero, and put $H=\langle R_y:y\in\supp u\rangle$, where $\supp u=\{y:u_y\ne0\}$. On every $H$-orbit the coefficients of $u$ sum to zero. The greatest common divisor of these coefficients, taken over the whole support, is one.
+\end{lemma}
+\begin{proof}
+For an $H$-orbit $O$ and $y\in\supp u$, the permutation $R_y$ preserves $O$. Thus $\lambda_O(u)=\lambda_O(u^2)=\lambda_O(u)\varepsilon(u)=0$. If $d$ is the positive greatest common divisor of the coefficients of $u$, then $d^2$ divides every coefficient of $u^2=u$. Hence $d=1$.
+\end{proof}
+
+\subsection{Conjugation and retraction}
+For a group $G$, write $\Conj(G)$ for the quandle on $G$ with $x*y=yxy^{-1}$. Any union of conjugacy classes is a subquandle. If such a union $X$ generates $G$, the conjugation action on $X$ gives $\Inn(X)\cong G/Z(G)$. The image is generated by conjugations by elements of $X$, and its kernel is the centralizer of $X$, which is $Z(G)$.
+
+Let $Q$ be a subquandle of $\Conj(G)$. For $y,z\in Q$, the unique $x$ such that $x*y=z$ is $y^{-1}zy$. Thus, for $u,v\in\Z[Q]$,
+\begin{equation}\label{eq:conj-coeff}
+ (uv)_z=\sum_{y\in Q}u_{y^{-1}zy}\,v_y .
+\end{equation}
+The same formula holds over any commutative coefficient ring.
+
+For an arbitrary $Q$, the identity $R_{x*y}=R_yR_xR_y^{-1}$ makes $x\mapsto R_x$ a homomorphism $Q\to\Conj(\Inn(Q))$. Its image is the retract $\Ret(Q)$. Thus the retract identifies $x,y$ precisely when $R_x=R_y$. We write $\Ret^0(Q)=Q$ and $\Ret^{i+1}(Q)=\Ret(\Ret^i(Q))$.
+
+For $A\subseteq G$ its normal closure $\ncl{A}{G}$ is the subgroup generated by $gag^{-1}$ with $a\in A$ and $g\in G$. A group $N$ is perfect if $N=[N,N]$.
+
+% квандлы с заданной внутренней группой, абелевы нормальные подгруппы, подгруппы N_P, совершенные подгруппы, локально разрешимые группы, конечные полулатинские квандлы
+\section{The inner group and the augmentation ideal}\label{sec:preliminary-results}
+\subsection{Quandles with a prescribed inner group}\label{sec:universal}
+Self-distributivity gives $R_{x*y}=R_yR_xR_y^{-1}$, so $x\mapsto R_x$
+defines a quandle homomorphism $\eta_Q:Q\to\Conj(\Inn(Q))$. Denote its
+linear extension by $\eta_{Q*}$.
+
+The map $Q\to\Ret(Q)$ is a quandle covering, since elements in each fibre have the same right translation. For this covering, \cite[Proposition~2.15(i)]{Ta} gives the following lemma. We recall the proof.
+\begin{lemma}\label{lem:translate}
+We have $\Z[Q]\ker(\eta_{Q*})=0$. In particular $\eta_{Q*}$
+takes a nonzero idempotent to a nonzero idempotent of the same augmentation.
+\end{lemma}
+\begin{proof}
+Let $v=\sum_y v_y\,y$ lie in the kernel. The coefficient of $g$
+in $\eta_{Q*}(v)$ is $\sum_{R_y=g}v_y$, so this sum is zero for
+each $g\in\Inn(Q)$. Extend the action of $g$ linearly to $\Z[Q]$.
+For $w\in\Z[Q]$ we have $w\,y=R_y(w)$, whence
+\begin{equation}\label{eq:rightaction}
+ wv=\sum_y v_y R_y(w)
+    =\sum_{g\in\Inn(Q)}\Big(\sum_{R_y=g}v_y\Big)g(w)=0 .
+\end{equation}
+If $v^2=v$, taking $w=v$ gives $v=0$.
+\end{proof}
+
+
+\begin{theorem}\label{thm:universal}
+For every group $G$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\qid(\Conj(G))$ holds.
+\item $\qid(Q)$ holds for every quandle $Q$ with $\Inn(Q)\cong G$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose (i) holds and choose an isomorphism $\Inn(Q)\to G$. It induces
+an isomorphism of conjugation quandles. By Lemma~\ref{lem:translate},
+each nonzero idempotent of $\Z[Q]$ therefore has an image of the same
+augmentation among the nonzero idempotents of $\Z[\Conj(G)]$. Its
+augmentation is one.
+
+Conversely, assume (ii). Conjugation on $G$ has kernel $Z(G)$.
+Let $X_G=G\times\{0,1\}$, with the action of $G$ given by
+\[
+ g\cdot(h,0)=(ghg^{-1},0),\qquad g\cdot(h,1)=(gh,1).
+\]
+Define $\rho:X_G\to G$ by $\rho(h,0)=h$ and $\rho(h,1)=1$,
+and set $x*y=\rho(y)\cdot x$. For every $x\in X_G$ and $g\in G$
+we have $\rho(x)\cdot x=x$ and $\rho(g\cdot x)=g\rho(x)g^{-1}$.
+The first identity gives idempotence. Each $R_y$ is a permutation,
+and the second identity gives
+\[
+ (x*y)*z=(\rho(z)\rho(y))\cdot x
+        =(\rho(\rho(z)\cdot y)\rho(z))\cdot x=(x*z)*(y*z).
+\]
+This is the augmented-quandle construction \cite{Fenn}.
+The translation $R_{(g,0)}$ acts as $g$ and $R_{(g,1)}$ is
+the identity. Thus $\Inn(X_G)$ is the image of $G$ in the
+permutation group of $X_G$. This action is faithful, since
+$g\cdot(1,1)=(g,1)$. Hence $\Inn(X_G)\cong G$ and (ii) gives
+$\qid(X_G)$. The map $h\mapsto(h,0)$ embeds $\Conj(G)$ as a
+subquandle. The induced map of quandle rings is injective and preserves
+augmentation, so $\qid(\Conj(G))$ holds.
+\end{proof}
+
+It follows that $\mathcal U=\{G:\qid(\Conj(G))\}$ is the largest
+class of groups such that $\Inn(Q)\in\mathcal U$ implies $\qid(Q)$
+for every $Q$. If a class $\mathcal D$ has this property,
+each $G\in\mathcal D$ satisfies~\textup{(ii)} and hence~\textup{(i)}.
+\subsection{Quotients by abelian normal subgroups}\label{sec:groups}
+
+For a quandle $Q$ and a field $k$, extend each $R_x$ linearly
+to $k[Q]$. Right multiplication by $u\in k[Q]$ is the operator
+\[
+ R_u=\sum_{x\in Q}u_xR_x.
+\]
+For $Q=\Conj(H)$, identify $k[\Conj(H)]$ and the ordinary group
+algebra $kH$ by their common basis $H$. Since $g*h=hgh^{-1}$,
+\[
+ R_u(v)=\sum_{h\in H}u_h\operatorname{Ad}_h(v),\qquad
+ \operatorname{Ad}_h(v)=hvh^{-1},
+\]
+where $hvh^{-1}$ is a product in $kH$. Thus $u$ is idempotent
+in the quandle algebra if and only if $R_u(u)=u$.
+
+\begin{lemma}\label{grp:separated}
+Let $N\normal H$, and let $I_N$ be the augmentation ideal of $kN$.
+If $\bigcap_{m\ge1}I_N^m=0$, then the kernel of
+$k[\Conj(H)]\to k[\Conj(H/N)]$ contains no nonzero idempotent.
+\end{lemma}
+\begin{proof}
+We show that right multiplication by an element of the kernel takes each
+power of $J=I_N kH$ into the next. Choose a set $D$ of representatives
+of the right cosets $Ng$.
+Conjugation by each element of $H$ preserves $N$ and $I_N$, so
+$kH I_N=I_N kH$. Thus $J$ is a two-sided ideal and
+\[
+ J^m=I_N^m kH=\bigoplus_{g\in D} I_N^m g,\qquad
+ \bigcap_{m\ge1}J^m=0.
+\]
+Put $J^0=kH$. An element $u=\sum_{g\in D,n\in N} u_{ng}\,ng$ lies
+in the kernel precisely when $\sum_n u_{ng}=0$ for each $g$. Thus
+\[
+ R_u=\sum_{g,n}u_{ng}\operatorname{Ad}_{ng}
+     =\sum_{g,n}u_{ng}(\operatorname{Ad}_n-1)\operatorname{Ad}_g .
+\]
+For $b\in J^m$ and $n\in N$,
+\[
+ nbn^{-1}-b=(n-1)bn^{-1}+b(n^{-1}-1)\in J^{m+1},
+\]
+since $n-1,n^{-1}-1\in J$. As $\operatorname{Ad}_g$ preserves $J^m$,
+it follows that $R_u(J^m)\subseteq J^{m+1}$ for every $m\ge0$.
+If $u$ is idempotent, then $u=R_u^m(u)\in J^m$ for every $m$, so $u=0$.
+\end{proof}
+
+Part~\textup{(a)} of the next lemma is the torsion-free abelian case of
+Passi's theorem on the residual nilpotence of the augmentation ideal
+\cite[Ch.~VI, Theorem~2.15]{Passi}, also stated in \cite[Theorem~2.2]{Kiraly}.
+Part~\textup{(b)} follows from Kir\'aly's result for nilpotent $p$-groups
+of finite exponent \cite[Lemma~3.4]{Kiraly} by taking the coefficient ring
+to be $\F_p$. We give a direct proof of both assertions.
+
+\begin{lemma}\label{grp:filtrations}
+Let $A$ be abelian. Then $\bigcap_{m\ge1}I_A^m=0$ in each of the
+following cases:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $A$ is torsion-free and $k=\Q$;
+\item $p^d A=0$ and $k=\F_p$, where $p$ is prime and $d\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textup{(a)} Write $A$ additively and its elements in the group algebra
+as $X^a$, so that $X^a X^b=X^{a+b}$. Let
+$f=\sum_{i=1}^r c_i X^{a_i}\in\bigcap_m I_A^m$, with the $a_i$ distinct.
+Since $A$ embeds in $A\otimes_\Z\Q$, there is a homomorphism
+$\ell:A\to\Q$ with pairwise distinct values $\lambda_i=\ell(a_i)$.
+On the span of $a_1,\ldots,a_r$ the equations
+$\ell(a_i-a_j)=0$ define finitely many proper hyperplanes in the dual
+space. Over the infinite field $\Q$ their union is proper. A linear
+functional outside this union extends to $A\otimes_\Z\Q$.
+The homomorphism $\Q A\to\Q[[t]]$, $X^a\mapsto\exp(\ell(a)t)$, takes
+$I_A^m$ into $t^m\Q[[t]]$, so it annihilates $f$. Comparing the
+coefficients of $t^j$ for $0\le j<r$ gives $\sum_i c_i\lambda_i^j=0$.
+The Vandermonde determinant is nonzero, whence $f=0$.
+
+\textup{(b)} For each $0\ne a\in A$, embed the finite cyclic group
+$\langle a\rangle$ in $\Q/\Z$. Since $\Q/\Z$ is divisible, it is
+injective as an abelian group, so the embedding extends to a character
+$A\to\Q/\Z$ that is nonzero on $a$.
+
+Let $S$ be the support of a nonzero $f\in\F_p A$. For each nonzero
+difference of two elements of $S$ choose a character nonzero on that
+difference. Each takes its values in $(\Q/\Z)[p^d]\cong C_{p^d}$.
+If $s$ characters were chosen, their product gives
+$\psi:A\to P=(C_{p^d})^s$ injective on $S$, so
+$\psi_*(f)\ne0$. For the standard generators $g_i$ of $P$, the
+elements $g_i-1$ generate $I_P$ and satisfy
+$(g_i-1)^{p^d}=g_i^{p^d}-1=0$ in $\F_p P$. A product of
+$s(p^d-1)+1$ such factors contains at least $p^d$ copies of some
+factor when $s>0$. Thus $I_P^{s(p^d-1)+1}=0$ (also for $s=0$),
+and $f$ cannot belong to every $I_A^m$.
+\end{proof}
+
+\begin{theorem}\label{grp:abelian}
+For every abelian normal subgroup $A\normal H$, the kernel of
+\[
+ \Z[\Conj(H)]\longrightarrow\Z[\Conj(H/A)]
+\]
+contains no nonzero idempotent.
+\end{theorem}
+\begin{proof}
+Let $u$ be an idempotent in the kernel. If $A$ is torsion-free,
+Lemmas~\ref{grp:separated} and~\ref{grp:filtrations}\textup{(a)} over
+$\Q$ give $u=0$, since $\Z[\Conj(H)]\to\Q[\Conj(H)]$ is injective.
+If $p^dA=0$, the same lemmas over $\F_p$, using part~\textup{(b)},
+give $u=0$ modulo $p$. Suppose $u\ne0$, and let $p^r$ be the largest
+power of $p$ dividing every coefficient of $u$. Then $r\ge1$.
+Bilinearity implies that every coefficient of $u^2$ is divisible by
+$p^{2r}$, contradicting $u^2=u$ and the choice of $r$.
+
+If $A$ has finite exponent, decompose it as the direct sum of its
+primary components $A_{p_1},\ldots,A_{p_s}$. Each partial sum is
+characteristic in $A$ and normal in $H$. Hence the quotient by $A$
+factors into $s$ steps. The kernel of the $j$th quotient is isomorphic
+to $A_{p_j}$ and has prime-power exponent. By the preceding case
+nonzero idempotents have nonzero image at each step.
+
+Suppose $A$ is torsion. In each right coset of $A$ meeting
+$\supp(u)$, choose a representative $g$ from the support. Let $m$
+be a common multiple of the orders of the finitely many $sg^{-1}$ for
+$s\in\supp(u)\cap Ag$. The subgroup $A[m]=\{a\in A:a^m=1\}$ is
+characteristic in $A$. The coset partitions for $A[m]$ and $A$ agree
+on the support: $A[m]\le A$ and every chosen $sg^{-1}$ lies in $A[m]$.
+Thus the image of $u$ modulo $A[m]$ is zero, and the finite-exponent
+case gives $u=0$. Finally, for arbitrary $A$ let $D=\operatorname{Tor}(A)$.
+In the factorization $H\to H/D\to H/A$, the first kernel is torsion
+and the second is isomorphic to the torsion-free group $A/D$.
+Apply the preceding cases first to the second map and then to the first.
+\end{proof}
+
+\subsection{Quotients in which an idempotent vanishes}
+Write $q_M:G\to G/M$ for the quotient by a normal subgroup and
+$(q_{M})_*:\Z[\Conj(G)]\to\Z[\Conj(G/M)]$ for the induced ring map.
+Fix $u=\sum_{s\in S}u_s\,s\ne0$, where $S=\supp(u)$. A partition
+$\mathcal P$ of $S$ is \emph{balanced} if
+$\sum_{s\in B}u_s=0$ for every $B\in\mathcal P$.
+For $B\subseteq G$ put $BB^{-1}=\{xy^{-1}:x,y\in B\}$. Define
+\begin{equation}\label{grp:partition}
+ N_{\mathcal P}=\ncl{\bigcup_{B\in\mathcal P} BB^{-1}}{G}.
+\end{equation}
+For any homomorphism $\varphi:G\to H$, the map $\varphi$ factors through
+$G/N_{\mathcal P}$ if and only if $\varphi|_B$ is constant for every
+$B\in\mathcal P$. The equality $\varphi(x)=\varphi(y)$ is equivalent to
+$xy^{-1}\in\ker\varphi$, and $\ker\varphi$ is normal in $G$.
+
+\begin{lemma}\label{grp:fibres}
+For $M\normal G$, $(q_{M})_*(u)=0$ if and only if there exists a
+balanced partition $\mathcal P$ of $S$ with $N_{\mathcal P}\le M$.
+For every balanced $\mathcal P$, $N_{\mathcal P}\ne1$ and
+$N_{\mathcal P}$ is normally generated in $G$ by at most
+$|S|-|\mathcal P|$ elements.
+\end{lemma}
+\begin{proof}
+For $z\in G/M$ the coefficient of $z$ in $(q_{M})_*(u)$ is
+$\sum_{s\in S\cap q_M^{-1}(z)} u_s$.
+If all these coefficients vanish, the nonempty fibres of $q_M|_S$
+form a balanced partition $\mathcal P$. The factorization property
+gives $N_{\mathcal P}\le M$. Conversely, if $N_{\mathcal P}\le M$
+for a balanced $\mathcal P$, each fibre of $q_M|_S$ is a union of parts of
+$\mathcal P$, so its coefficient sum is zero.
+
+For each $B\in\mathcal P$ fix $b_B\in B$. The elements
+$xb_B^{-1}$, $x\in B\setminus\{b_B\}$, normally generate
+$N_{\mathcal P}$ as $B$ ranges over $\mathcal P$, since
+$xy^{-1}=(xb_B^{-1})(yb_B^{-1})^{-1}$ for $x,y\in B$.
+There are $\sum_{B\in\mathcal P}(|B|-1)=|S|-|\mathcal P|$ such
+generators counted with repetitions. Since $S\ne\varnothing$ and
+each $u_s\ne0$, a balanced partition has no singleton. In particular
+at least one of the listed generators is nontrivial.
+\end{proof}
+
+\begin{theorem}\label{grp:obstruction}
+If $u\in\Z[\Conj(G)]$ is a nonzero idempotent of augmentation zero,
+then $G$ has a nontrivial perfect normal subgroup normally generated
+in $G$ by at most $|\supp(u)|-1$ elements.
+\end{theorem}
+\begin{proof}
+The one-part partition $\{S\}$ is balanced because $\varepsilon(u)=0$.
+Thus the family of $N_{\mathcal P}$ for balanced partitions of $S$
+is nonempty and finite. Choose an inclusion-minimal member $N$.
+Lemma~\ref{grp:fibres} gives $(q_{N})_*(u)=0$. Moreover, if
+$M\normal G$, $M\le N$ and $(q_{M})_*(u)=0$, then the lemma gives
+$N_{\mathcal R}\le M\le N$ for some balanced $\mathcal R$.
+By minimality, $N_{\mathcal R}=M=N$.
+
+Now set $N'=[N,N]$. It is characteristic in $N$ and hence normal
+in $G$. The quotient maps form the commutative triangle
+\[
+\begin{tikzcd}[row sep=1.65em, column sep=3.1em]
+  G \arrow[r, two heads, "{q_{N'}}"]
+    \arrow[dr, two heads, "{q_N}"']
+    & G/N' \arrow[d, two heads, "\pi"] \\
+    & G/N
+\end{tikzcd}
+\]
+The kernel of $\pi$ is the abelian group $N/N'$. The element
+$(q_{N'})_*(u)$ is idempotent and $\pi_*((q_{N'})_*(u))=(q_{N})_*(u)=0$.
+By Theorem~\ref{grp:abelian}, $(q_{N'})_*(u)=0$. Applying the
+minimality assertion with $M=N'$ gives $N=N'$. Nontriviality and
+the bound on the number of normal generators follow from
+Lemma~\ref{grp:fibres}.
+\end{proof}
+
+Let $\mathcal C$ denote the class of groups $G$ in which every
+perfect normal subgroup normally generated by finitely many elements
+of $G$ is trivial.
+
+\begin{corollary}\label{grp:main}
+If $\Inn(Q)\in\mathcal C$, then $\qid(Q)$ holds. More precisely, if
+$u\in\Z[Q]$ is a nonzero idempotent of augmentation zero, then
+$\Inn(Q)$ has a nontrivial perfect normal subgroup normally generated
+in $\Inn(Q)$ by at most $|\supp(u)|-1$ elements.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:translate}, the image $v$ of $u$ in
+$\Z[\Conj(\Inn(Q))]$ is a nonzero idempotent of augmentation zero.
+Its support is contained in $\{R_s:s\in\supp(u)\}$. Apply
+Theorem~\ref{grp:obstruction} to $v$ and use $|\supp(v)|\le|\supp(u)|$.
+\end{proof}
+One can apply the obstruction to the subgroup $H=\langle R_s:s\in\supp(u)\rangle$ of $\Inn(Q)$. In the preceding proof the support of $v$ is contained in $H$, so $v$ lies in the subring $\Z[\Conj(H)]$. Applying Theorem~\ref{grp:obstruction} in $H$ gives a nontrivial perfect subgroup normally generated in $H$ by at most $|\supp(v)|-1$ elements. Here normality is asserted in $H$.
+
+\begin{proposition}\label{grp:local}
+Every locally hypoabelian group belongs to $\mathcal C$. In particular,
+$\qid(Q)$ holds if every finitely generated subgroup of $\Inn(Q)$ is
+solvable, or if every such subgroup is residually solvable. For finite
+groups, membership in $\mathcal C$ is equivalent to solvability.
+\end{proposition}
+\begin{proof}
+Recall that a group $H$ is hypoabelian if its transfinite derived
+series reaches the trivial subgroup. For each nonzero limit ordinal $\omega$ put
+$H^{(\omega)}=\bigcap_{\omega'<\omega}H^{(\omega')}$.
+If $P\le H$ is perfect, then $P\le H^{(\omega)}$ for every ordinal $\omega$.
+This follows by transfinite induction from $P=[P,P]$ and the definition
+at limit ordinals. In particular a hypoabelian group contains no nontrivial
+perfect subgroup.
+
+Suppose every finitely generated subgroup of $G$ is hypoabelian and
+$N=\ncl{s_1,\ldots,s_r}{G}=[N,N]$. Write each $s_i$ as a finite product
+of commutators of elements of $N$, and each of these elements as a
+product of $G$-conjugates of $s_j^{\pm1}$. Take the subgroup $H$ generated
+by the $s_j$ and all the conjugating elements in these expressions.
+Then $H$ is finitely generated. For $M=\ncl{s_1,\ldots,s_r}{H}$ the
+chosen expressions give $s_i\in[M,M]$ for every $i$. Since $[M,M]$
+is normal in $H$, it contains $M$. Thus $M=[M,M]$. The group $H$
+is hypoabelian, so $M=1$. Hence each $s_i=1$ and $N=1$.
+
+A solvable group is hypoabelian. If $H$ is residually solvable and
+$h\ne1$, there is a homomorphism $H\to L$ to a solvable group under
+which $h$ has nontrivial image. If $L^{(d)}=1$, then $h\notin H^{(d)}$,
+whence $\bigcap_{d=0}^{\infty}H^{(d)}=1$. Finally, the derived series of
+a finite nonsolvable group $G$ stabilizes at a nontrivial perfect
+characteristic subgroup. This subgroup is finite, hence finitely
+normally generated in $G$.
+\end{proof}
+
+\begin{corollary}\label{grp:latin}
+Let $Q$ be a finite semi-latin quandle. Every nonzero idempotent of
+$\Z[Q]$ has augmentation one.
+\end{corollary}
+\begin{proof}
+For each $a\in Q$ the map $y\mapsto a*y$ is injective and hence bijective
+on the finite set $Q$. Thus $Q$ is latin. By A.~Stein's theorem,
+the displacement group $D=\langle R_xR_y^{-1}:x,y\in Q\rangle$ is
+solvable \cite[Theorem~1.4]{Stein}, \cite[proof of Corollary~1.3]{BS}.
+Write $G=\Inn(Q)$. The identity $gR_xg^{-1}=R_{g(x)}$ for $g\in G$
+shows that $D$ is normal in $G$. All the generators $R_x$ have the
+same image in $G/D$, so $G/D$ is cyclic. Hence $G$ is solvable,
+and it is finite as a permutation group on $Q$.
+Proposition~\ref{grp:local} now gives $\qid(Q)$.
+\end{proof}
+% трансвекции, квандл Q_24, квартика Клейна, идемпотенты граней, правый идеал J, матричный квандл Q_42, семейства конечных контрпримеров
+\section{Counterexample to the augmentation conjecture}\label{sec:klein}
+\subsection{The quandle of transvections}
+Let $E$ be a field of characteristic different from $2$, and put
+$Q(E)=(E^2\setminus\{0\})/\{\pm1\}$. We write a pair $v=(v_1,v_2)$
+as a column and denote its class by $[v]$. Only $v$ and $-v$ have
+the same class. Put $\det(v,w)=v_1w_2-v_2w_1$ and set
+\begin{equation}\label{eq:trans}
+ \tau_w(v)=v+\det(v,w)w,\qquad R_{[w]}([v])=[v]*[w]=[\tau_w(v)].
+\end{equation}
+This construction uses the symplectic quandle operation of Navas and
+Nelson \cite{NN}.
+
+\begin{proposition}\label{prop:PSL}
+The operation \eqref{eq:trans} makes $Q(E)$ a connected quandle
+with inner group $\PSL_2(E)$. In particular $Q_{24}=Q(\F_7)$
+has order $24$, and its inner group has order $168$.
+\end{proposition}
+\begin{proof}
+Put $N_w(v)=\det(v,w)w$. Then $\tau_w=I+N_w$ and $N_w^2=0$, since $\det(w,w)=0$.
+Thus $\tau_w^{-1}=I-N_w$, $\tau_w(w)=w$, and $\tau_{-w}=\tau_w$.
+Also $\tau_w(-v)=-\tau_w(v)$. The induced operation on classes is
+therefore well-defined and idempotent, and each right translation
+is bijective. For $w=(c,d)$ the matrix of $\tau_w$ is
+\[
+ \tau_w=\begin{pmatrix}1+cd&-c^2\\ d^2&1-cd\end{pmatrix}
+ \quad\text{with}\quad\det \tau_w=1 .
+\]
+For $g\in\SL_2(E)$, preservation of the determinant gives
+$g\tau_w g^{-1}=\tau_{gw}$. With $g=\tau_z$ this is
+$\tau_z\tau_w=\tau_{\tau_z w}\tau_z$, which proves right self-distributivity.
+
+Let $a=(1,0)$, $b=(0,1)$, and write $U(t),L(t)$ for the
+upper and lower elementary matrices with off-diagonal entry $t$.
+For $c\ne0$, $\tau_{ca}=U(-c^2)$ and $\tau_{cb}=L(c^2)$.
+The identity
+\[
+ t=\big((t+1)/2\big)^2-\big((t-1)/2\big)^2
+\]
+shows that the group generated by the $\tau_w$ contains every
+$U(t),L(t)$, since $U(x)U(y)=U(x+y)$ and likewise for $L$.
+A zero square contributes the identity. These elementary matrices
+generate $\SL_2(E)$: row addition reduces a determinant-one matrix
+to diagonal form, using $U(1)L(-1)U(1)$ for a row interchange up
+to sign, and for $s\ne0$ one has
+\[
+ \operatorname{diag}(s,s^{-1})=U(s-1)L(1)U(s^{-1}-1)L(-s).
+\]
+Every nonzero first column can be completed to a matrix of determinant
+one. Hence the action is transitive on $Q(E)$. Fixing $[a],[b]$
+forces a kernel element to be diagonal with entries in $\{1,-1\}$;
+fixing $[a+b]$ forces the signs to agree. Its kernel is precisely
+$\{I,-I\}$. Over $\F_7$ this gives $48/2=24$ classes and
+$48\cdot7/2=168$ permutations, since each nonzero first column has
+seven possible second columns of determinant one.
+\end{proof}
+
+\subsection{An idempotent with six terms}
+For $Q_{24}$ write $q_{ij}=[(i,j)]$, with the subscripts taken
+modulo $7$. As above, let $a=(1,0)$ and $b=(0,1)$.
+Multiplication of a column by $3$ pairs the vertices $[w]$ and $[3w]$.
+Their right translations satisfy $\tau_{3w}=I+9N_w=I+2N_w=\tau_w^2$.
+The following element is the difference of two orbits of length three
+under the same rotation.
+
+\begin{theorem}\label{thm:klein-idem}
+The element
+\begin{equation}\label{eq:six}
+ u=[a]+[b]+[a+b]-[3a]-[3b]-[3(a+b)]\in\Z[Q_{24}]
+\end{equation}
+is a nonzero idempotent of augmentation zero.
+\end{theorem}
+\begin{proof}
+Set $s_+=q_{10}+q_{01}+q_{11}$, $s_-=q_{30}+q_{03}+q_{33}$ and
+$d=q_{10}-q_{30}$, so $u=s_+-s_-$. The matrix
+$r=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$
+has determinant one and $r^3=I$. Let $\rho$ denote the linear extension of the permutation $[v]\mapsto[rv]$ to $\Z[Q_{24}]$, and put
+$N_\rho=\mathrm{id}+\rho+\rho^2$. Since $ra=b,\ rb=-a-b,\ r(a+b)=-a$,
+$\rho$ cycles the three terms of $s_+$, and likewise those of $s_-$.
+Thus $u=N_\rho d$ and $\rho(u)=u$. Formula~\eqref{eq:trans} gives
+\[
+\begin{aligned}
+ q_{10}s_+&=q_{10}+q_{11}+q_{21},& q_{10}s_-&=q_{10}+q_{12}+q_{32},\\
+ q_{30}s_+&=q_{30}+q_{33}+q_{14},& q_{30}s_-&=q_{30}+q_{36}+q_{26}.
+\end{aligned}
+\]
+For instance $(1,0)+3(3,3)=(3,2)$ in $\F_7^2$. Subtracting gives
+\[
+ du=q_{11}-q_{33}+(q_{21}-q_{12})+(q_{26}-q_{32})+(q_{36}-q_{14}).
+\]
+Using $r(i,j)=(-j,i-j)$, the subscripts in each difference in
+parentheses lie in the same orbit: the three cycles are
+$(21,16,12)$, $(26,13,32)$, and $(36,14,34)$.
+Hence $N_\rho(du)=N_\rho(q_{11}-q_{33})=s_+-s_-$.
+Each $\rho^i$ is a ring automorphism fixing $u$, so
+\[
+ u^2=(N_\rho d)u=N_\rho(du)=s_+-s_-=u.
+\]
+The six classes in \eqref{eq:six} are distinct, and their coefficients sum to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:charseven}
+For every field $E$ of characteristic $7$, $\qid(Q(E))$ fails.
+In particular there are infinitely many pairwise nonisomorphic finite
+connected quandles failing the augmentation conjecture.
+\end{corollary}
+\begin{proof}
+Inclusion of the prime field induces an injection $Q(\F_7)\to Q(E)$:
+two columns over $\F_7$ represent the same point over $E$ only if
+they already agree up to sign over $\F_7$. Formula~\eqref{eq:trans}
+is preserved, so \eqref{eq:six} remains a nonzero idempotent of
+augmentation zero in $\Z[Q(E)]$. The fields $\F_{7^m}$, $m\ge1$,
+give distinct orders $(7^{2m}-1)/2$. Connectedness follows from
+Proposition~\ref{prop:PSL}.
+\end{proof}
+This disproves the general conjecture \cite[Conjecture 6.2]{ENS},
+also stated in \cite[Conjecture 1.2]{Ta}. The left translation
+by $[a]$ takes $[a],[2a],[3a]$ to $[a]$, so $Q_{24}$ is not semi-latin.
+
+The support in~\eqref{eq:six} has the least possible size in $\Z[Q_{24}]$ among nonzero idempotents of augmentation zero (Proposition~\ref{prop:support-size}). To determine when the same construction works over a field $E$, allow the three initial points and their common multiplier to vary.
+\begin{proposition}\label{prop:six-rigidity}
+Let $E$ be a field of characteristic different from two, let $v,w\in E^2$ be independent, and let
+$c\in E^\times\setminus\{\pm1\}$. Put
+$S=[v]+[w]+[v+w]$ and let $B$ be the linear extension of $[x]\mapsto[cx]$. Then $(1-B)S$ is an idempotent
+in $\Z[Q(E)]$ if and only if $\operatorname{char}E=7$, $\det(v,w)=\pm1$ and $c=\pm3$.
+\end{proposition}
+\begin{proof}
+Write $[i,j]=[iv+jw]$, $\delta=\det(v,w)$ and $t=c^2$. Put
+$r(i,j)=(-j,i-j)$ and let $O(i,j)$ denote the sum of the three
+classes obtained by applying $1,r,r^2$ to $(i,j)$. Thus $S=O(1,0)$.
+The permutation $B$ commutes with every right translation, so
+$(Bu')y=B(u'y)$ for all $u',y\in\Z[Q(E)]$, and expansion gives
+\[
+ u^2-u=(1-B)H,\qquad H=F_\delta-F_{\delta t}-S,\qquad
+ F_k=O(1,k)+O(-k,1),\quad u=(1-B)S .
+\]
+Here the three products of proportional columns cancel. The two orbits
+in $F_\delta$ come from $[1,0]*[0,1]$ and $[0,1]*[1,0]$.
+Scaling their right factors by $c$ replaces $\delta$ by $\delta t$.
+
+If $u^2=u$, then $BH=H$ and $\varepsilon(H)=-3$. All $B$-orbits
+have length equal to the order of $c$ modulo $\{\pm1\}$. Finite support
+and nonzero augmentation force this order to be finite and to divide
+three. Hence it is three, $t^2+t+1=0$, and $\operatorname{char}E\ne3$.
+On the line $Ev$ the sum of the coefficients of $H$ is
+\[
+ {\bf1}_{\{\pm1\}}(\delta)-{\bf1}_{\{\pm1\}}(\delta t)-1 .
+\]
+The map $r$ cycles the lines $Ev,Ew,E(v+w)$, and for $k\ne0$ the
+first orbit in $F_k$ meets them exactly when $k=1$, the second
+exactly when $k=-1$. This sum is divisible by three because $B$
+preserves each line. Its only possible multiple of three is zero,
+so $\delta=\pm1$. Interchanging $v,w$ gives $\delta=1$.
+
+Now $O(1,1)=S$. Since $r(-t,1)=t^2(-t,1)$ and the classes of
+$t=c^2$ and $c$ generate the same group of order three, $O(-t,1)$ is
+a $B$-orbit sum. Consequently $O(-1,1)-O(1,t)$ is $B$-invariant.
+Each of these two sums meets three distinct lines, since
+$\det(x,rx)$ in the $(v,w)$ basis is $3$ for $x=(-1,1)$ and
+$1-t+t^2=-2t$ for $x=(1,t)$. Their difference thus has at most two
+terms on any line and must vanish. In particular $[1,t]$ is one of
+$[-1,1],[1,2],[2,1]$. Equality is up to sign, and $t\ne-1$, so
+$t=2$. Thus $7=0$ and $c=\pm3$. Conversely, after interchanging
+$v,w$ if necessary, the determinant-one matrix with columns $v,w$
+carries~\eqref{eq:six} over the prime field to $u$.
+\end{proof}
+
+\subsection{The Klein quartic and the right ideal generated by \texorpdfstring{$u$}{u}}
+On $Q_{24}$ join $[v]$ and $[w]$ by an edge if
+$\det(v,w)=\pm1$; take as faces the triples of pairwise adjacent
+vertices. These are the incidence relations of the Farey map of
+level seven \cite{ISS}. The neighbours of $[a]$ are precisely
+$q_j=q_{j1}=[(j,1)]$, $j\in\F_7$. Two of them are adjacent if and only if
+$j-k=\pm1$. Every vertex link is a cycle of length seven by
+transitivity, and $R_{[a]}q_j=q_{j-1}$. Over $\F_7$, $\tau_a=U(-1)$
+and $\tau_b=L(1)$ alone generate $\SL_2(\F_7)$, since their powers
+give arbitrary elementary matrices. The component containing
+$[a],[b]$ is preserved by $R_{[a]},R_{[b]}$, each of which fixes one of
+these vertices. Transitivity implies connectedness. Thus the complex
+is a connected closed surface.
+\begin{figure}[htbp]\centering
+\begin{minipage}[c]{.48\linewidth}\centering\includegraphics[width=\linewidth]{pictures/klein-map.png}\end{minipage}\hspace{6mm}
+\begin{minipage}[c]{.35\linewidth}\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round,
+                    every node/.style={font=\small,inner sep=0pt}]
+  \path[use as bounding box] (0,0) rectangle (50,43);
+  \begin{scope}[shift={(25,21)}]
+    \coordinate (a) at (0,0);
+    \foreach \j/\angle in {0/64.286,1/115.714,2/167.143,3/218.571,
+                            4/270,5/321.429,6/12.857} {
+      \coordinate (q\j) at (\angle:16);
+      \node at (\angle:20.7) {$q_{\j}$};
+    }
+    \fill[black!8] (a) -- (q0) -- (q1) -- cycle;
+    \draw[line width=.45pt]
+      (q0) -- (q1) -- (q2) -- (q3) -- (q4) -- (q5) -- (q6) -- cycle;
+    \foreach \j in {2,...,6} \draw[line width=.45pt] (a) -- (q\j);
+    \draw[line width=1.05pt] (a) -- (q0) -- (q1) -- cycle;
+    \foreach \v in {a,q0,q1,q2,q3,q4,q5,q6} \fill (\v) circle (.63);
+    \node at (0,6.8) {$[a]$};
+    \draw[->,>=stealth,line width=.65pt]
+      (-7.3,17.1) .. controls (-3.6,20) and (3,20) .. (7.3,17.1);
+  \end{scope}
+\end{tikzpicture}}\end{minipage}
+\caption{The triangular map on the Klein quartic (left) and the star of its central vertex $[a]$ (right). The letters $A,\ldots,G$ mark pairs of boundary edges to be glued. The seven copies of $p$ represent one vertex, as do the seven copies of $q$. The arrow shows $R_{[a]}q_1=q_0$. The shaded face $F_0=\{[a],q_0,q_1\}$ gives the positive terms of~\eqref{eq:six}.
+Left panel by \href{https://commons.wikimedia.org/wiki/File:Klein-map.png}{PSL27, \emph{Klein-map}} (2021), \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}\label{fig:link}
+\end{figure}
+
+Orient each face by the rule $\det(v,w)\det(w,z)\det(z,v)=1$,
+which is invariant under changing a representative's sign. Take an
+edge with $\det(v,w)=1$. Writing $z=xv+yw$, adjacency to its two
+endpoints forces $x,y=\pm1$. The third vertices are therefore
+$[v+w]$ and $[v-w]$; the determinant products in that order
+around the edge are $1$ and $-1$, respectively. Hence the
+orientations agree across the edge. Counting incidences gives
+$24$ vertices, $24\cdot7/2=84$ edges and $24\cdot7/3=56$ faces.
+The Euler characteristic is $-4$ and the genus is three. Give
+each face the metric of an equilateral hyperbolic triangle of angle
+$2\pi/7$. Gluing corresponding sides isometrically gives a
+hyperbolic metric, since exactly seven angles meet at each vertex.
+The $168$ inner permutations preserve incidence and orientation
+and extend to distinct orientation-preserving isometries. By the
+uniqueness of the genus-three Hurwitz surface, the resulting Riemann
+surface is the Klein quartic $x^3y+y^3z+z^3x=0$ \cite{Elkies,KW}.
+The oriented triangulation determines the six vertices of the idempotent by the following rule. For a vertex $x$, let $R_x$ be the rotation about $x$ which takes each neighbour to its predecessor in the oriented link, as for Schläfli quandles \cite{Inoue}. At $x=[a]$ the positive face $([a],q_0,q_1)$ fixes the cyclic order, and $R_{[a]}q_j=q_{j-1}$. Conjugation gives the same description at every vertex. This rotation extends uniquely to an orientation-preserving automorphism of the triangulation: an automorphism fixing the endpoints of a directed edge fixes the face to its left and the face to its right, and then fixes each face in turn by connectedness of the dual graph.
+
+For each $x$ there is a unique vertex $\beta x$ whose rotation is $R_x^2$. The identity $\tau_{3w}=I+9N_w=I+2N_w=\tau_w^2$ over $\F_7$ gives $\beta[w]=[3w]$. To see uniqueness, suppose $R_{[v]}=R_{[z]}$. By Proposition~\ref{prop:PSL} we have $\tau_v=\pm \tau_z$; the traces are both $2$, so $\tau_v=\tau_z$. The image of $\tau_v-I$ is the line spanned by $v$. Thus $z=cv$ and $N_z=c^2N_v=N_v$, which gives $c=\pm1$. For every $[w]$, linearity of $\tau_w$ gives $\tau_w(3v)=3\tau_w(v)$. Thus the permutation $\beta$ commutes with each $R_{[w]}$. We use the same symbol for its $\Z$-linear extension to $\Z[Q_{24}]$.
+
+In Figure~\ref{fig:link}, the two vertices marked $p,q$ are at distance three from the centre $[a]$. They are $\beta[a]$ and $\beta^2[a]$, in some order. To see this, let $w=(r,s)$ with $s\ne0$ and put $j=(r-1)/s$. Then $\det(w,(j,1))=1$, so $q_j$ is a common neighbour of $[w]$ and $[a]$. The only other vertices on the line $\F_7a$ are $[3a]=\beta[a]$ and $[2a]=\beta^2[a]$.
+Neither is adjacent to $[a]$ or to any $q_j$, since
+$\det(ka,(j,1))=k\notin\{1,-1\}$ for $k=2,3$. The paths
+\[
+ [a]\sim q_{01}\sim q_{12}\sim[3a],\qquad
+ [a]\sim q_{01}\sim q_{13}\sim[2a]
+\]
+therefore show that both distances are exactly three.
+
+For any subset $A\subseteq Q_{24}$ put $s_A=\sum_{x\in A}x$. A face $F$ now determines the element $u_F=s_F-s_{\beta F}$. The pairwise determinants in $\beta F$ are $\pm2$, so its vertices are pairwise nonadjacent. The dotted segments in Figure~\ref{fig:kleinfaces} record the pairing $x\mapsto\beta x$. For $F_0=\{[a],[b],[a+b]\}$ the element $u_{F_0}$ is precisely \eqref{eq:six}. The rotation $\rho$ used in the proof of Theorem~\ref{thm:klein-idem} cyclically permutes this face; the three differences in parentheses in that proof each lie in the kernel of $N_\rho$.
+\begin{proposition}\label{prop:faceideal}
+The $56$ elements $u_F=(1-\beta)s_F$, where $F$ runs through
+the faces, are pairwise distinct idempotents.
+Their integral span $J$ is the right ideal generated by $u$.
+It has rank $16$ and index $3$ in $W=(1-\beta)\Z[Q_{24}]$.
+Moreover $J^2=W^2=J$, where the square denotes the additive subgroup
+spanned by products of two elements.
+\end{proposition}
+\begin{proof}
+For any directed edge take representatives $v,w$ with determinant
+one. The matrix with columns $v,w$ takes the oriented edge
+$([a],[b])$ to $([v],[w])$ and the positive incident face $F_0$
+to $\{[v],[w],[v+w]\}$. Thus every $u_F$ is an inner translate
+of $u$ and is idempotent. The vertices of $F$ lie on distinct
+lines. The permutation $\beta$ preserves each of these lines and moves every vertex on it. Hence $F\cap\beta F$ is empty
+and the positive coefficients of $u_F$ determine $F$. Their span is a right ideal, since each right multiplication
+by $x$ permutes the $u_F$. Conversely any right ideal containing
+$u$ contains its orbit: each $R_x^{-1}$ is a positive power of $R_x$
+on this finite set.
+
+Put $A=\Z[Q_{24}]$, $L=\sum_F\Z s_F$; then $J=(1-\beta)L$.
+Around any vertex $v$, number the neighbours $q_0,\ldots,q_6$
+cyclically. In $A/L$ we have $v+q_j+q_{j+1}=0$.
+Subtracting two consecutive relations gives $q_j=q_{j+2}$;
+all seven neighbours have the same class. At adjacent vertices $v,w$
+we thus obtain both $v+2w=0$ and $w+2v=0$, so $v=w$
+and $3v=0$. Connectivity makes $A/L$ cyclic of order dividing
+three; augmentation modulo three maps it onto $\Z/3$.
+The permutation $\beta$ has eight orbits of length three because
+$3^3=-1,\ 3,3^2\ne\pm1$ in $\F_7$. Its fixed subgroup
+$\ker(1-\beta)$ is generated by the eight orbit sums. Each has
+augmentation divisible by three and so lies in $L$. Consequently
+\[
+ W/J\cong A/(L+\ker(1-\beta))\cong\Z/3,\qquad
+ \operatorname{rank}J=\operatorname{rank}W=24-8=16 .
+\]
+Under this isomorphism the quotient map on $W$ is
+$\lambda((1-\beta)c)=\varepsilon(c)\bmod 3$, with kernel $J$.
+For $x=(1-\beta)c$ and $y\in A$, commutation of $\beta$ with
+the right translations gives $xy=(1-\beta)(cy)$, hence
+$\lambda(xy)=\lambda(x)\varepsilon(y)$. Since $\varepsilon(W)=0$,
+we get $W^2\subseteq J$. Each generator $u_F=u_F^2$ belongs to
+$J^2$, so $J\subseteq J^2\subseteq W^2\subseteq J$.
+\end{proof}
+
+
+The inclusion $J\subseteq W$ also distinguishes right from left multiplication. The products with left factor $q_{10}$ in the proof of Theorem~\ref{thm:klein-idem} give
+\[
+ q_{10}u=q_{11}+q_{21}-q_{12}-q_{32}.
+\]
+Its coefficients on the line $\F_7(1,1)$ sum to one. For every element of $W=(1-\beta)\Z[Q_{24}]$ the sum on each line is zero since $\beta$ preserves that line. Thus $u\in J$ but $q_{10}u\notin J$.
+
+\subsection{Two faces fixed by the same rotation}
+The stabilizer of $F_0$ fixes a second face $F_1$. On the span of their two idempotents right multiplication by either one is the identity.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round,
+                    every node/.style={font=\small,inner sep=0pt}]
+  \path[use as bounding box] (-.5,1) rectangle (108.5,39);
+  \foreach \panel/\offset in {0/0,1/60} {
+    \begin{scope}[shift={(\offset,0)}]
+      \coordinate (A) at (12,11);
+      \coordinate (B) at (34,11);
+      \coordinate (C) at (23,30);
+      \coordinate (a) at (5.9,7.47);
+      \coordinate (b) at (40.1,7.47);
+      \coordinate (c) at (23,36.05);
+      \ifnum\panel=0
+        \def\edges{A/B,B/C,C/A}
+        \def\labels{10/10.5/14.5,01/35.5/14.5,11/27/30,
+                    30/5.9/3.75,03/40.1/3.75,33/27/36.05}
+      \else
+        \def\edges{A/C,C/B,B/A}
+        \def\labels{14/10.5/14.5,36/35.5/14.5,34/27/30,
+                    35/5.9/3.75,24/40.1/3.75,25/27/36.05}
+      \fi
+      \foreach \from/\toVertex in \edges {
+        \path (\from) -- coordinate[midway] (mid) (\toVertex);
+        \draw[->,>=stealth,line width=.8pt] (\from) -- (mid);
+        \draw[line width=.8pt] (mid) -- (\toVertex);
+      }
+      \foreach \pos/\neg in {A/a,B/b,C/c} {
+        \draw[densely dotted,line width=.5pt] (\pos) -- (\neg);
+        \fill (\pos) circle (.75);
+        \draw[fill=white,line width=.45pt] (\neg) circle (.75);
+      }
+      \foreach \lab/\xx/\yy in \labels \node at (\xx,\yy) {$\lab$};
+      \node at (23,17) {$\rho$};
+      \node at (23,6) {$F_{\panel}$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The two faces fixed setwise by $\rho$. The label $ij$ denotes $[(i,j)]$. Filled vertices give the positive terms of $u_{F_i}$; each dotted segment joins $x$ to the negative term at $\beta x$, where $R_{\beta x}=R_x^2$. The arrows give the action of $\rho$ on the vertices of each face.}\label{fig:kleinfaces}
+\end{figure}
+\begin{proposition}\label{prop:face-lines}
+For each face $F$, its stabilizer fixes precisely one other face $F'$. Writing $u=u_F$ and $v=u_{F'}$, we have $uv=u$ and $vu=v$. In particular $(1-s)u+sv$, $s\in\Z$, are pairwise distinct nonzero idempotents of augmentation zero.
+\end{proposition}
+\begin{proof}
+By transitivity it suffices to consider $F_0$. Its stabilizer has order $168/56=3$ and is generated by $\rho$. The matrix $r$ has eigenvalues $2,4$ in $\F_7$, so $\rho$ has no fixed vertex. An invariant face must therefore be an orbit of three vertices. For $w=(i,j)$ this orbit forms a face precisely when
+\[
+ \det(w,rw)=i^2-ij+j^2=(i-3j)(i-5j)=\pm1.
+\]
+Here $\det(rw,r^2w)=\det(r^2w,w)=\det(w,rw)$ because $r^3=I$ and $\det r=1$. The two linear factors are independent, and each of the two prescribed products gives six pairs of factor values. Dividing by simultaneous sign leaves six vertices, hence two faces. Besides $F_0$ the other is $F_1=\{14,34,36\}$ in the notation of Figure~\ref{fig:kleinfaces}, since $r$ induces the cycle $(14,34,36)$ on its vertices.
+
+Put $v=u_{F_1}$. The matrix $h=\left(\begin{smallmatrix}1&3\\4&6\end{smallmatrix}\right)$ has determinant one, interchanges the faces, and satisfies $h^2=-I$. It suffices to prove $uv=u$, since $h$ interchanges $u,v$. With $d=q_{10}-q_{30}$ and $N_\rho=\mathrm{id}+\rho+\rho^2$ as in Theorem~\ref{thm:klein-idem}, formula~\eqref{eq:trans} gives
+\[
+ dv=q_{11}-q_{33}+(q_{15}-q_{31})+(q_{25}-q_{24})
+                       +(q_{26}-q_{13})+(q_{12}-q_{16}).
+\]
+The two terms of each parenthesis lie in one $\rho$-orbit: applying $r(i,j)=(-j,i-j)$ gives the cycles $(15,23,31)$, $(25,24,35)$, $(26,13,32)$ and $(12,21,16)$, respectively. Thus $N_\rho$ kills these four differences. Since $\rho v=v$, we obtain $uv=N_\rho(dv)=u$. The supports of $u,v$ are disjoint: $F_0\cup\beta F_0$ consists of the six terms of~\eqref{eq:six}, while $F_1=\{q_{14},q_{34},q_{36}\}$ and $\beta F_1=\{q_{35},q_{25},q_{24}\}$. For $y=(1-s)u+sv$ the identities $u^2=uv=u$ and $v^2=vu=v$ give $y^2=y$. Its coefficients at $q_{10}$ and $q_{14}$ are $1-s$ and $s$.
+The stabilizers of the two faces in each pair coincide. Thus the 56 faces form 28 unordered pairs. On each line precisely its two face idempotents have support of size six; all other points have support of size twelve. Distinct pairs therefore give distinct lines.
+\end{proof}
+
+This surface interpretation is specific to level seven. For $q=7^m$ the stabilizer of $[a]$ in $\PSL_2(\F_q)$ consists of the classes of the $U(t)$, since its representatives have first column $\pm a$. It is isomorphic to $(\F_q,+)$ and is noncyclic if $m>1$. A finite group of holomorphic automorphisms fixing a point on a connected Riemann surface acts faithfully on the tangent line there: a nonidentity germ with derivative one has the form $z+cz^k+\cdots\relax$, $k>1$, $c\ne0$, whose $n$th iterate has coefficient $nc$ at $z^k$. Such a stabilizer embeds in $\mathbb C^\times$ and is cyclic. Thus for $m>1$ the given permutation action on $Q(\F_q)$ cannot be a point orbit of a faithful holomorphic action, whereas the idempotent survives by Corollary~\ref{cor:charseven}.
+\subsection{Cellular boundaries and the augmentation ideal}\label{sec:filtration}
+Let $\partial_2:C_2\to C_1$ be the cellular boundary map of the
+triangulation, with the orientations chosen above, and put
+$B_1=\partial_2 C_2$. Write $\mathcal F$ for the set of faces,
+$V=Q_{24}$ for the set of vertices, and $G=\Inn(Q_{24})$.
+The assignment $\partial_2 F\mapsto u_F$ defines a $G$-equivariant
+epimorphism $\bar\varphi:B_1\to J$ onto the right ideal of
+Proposition~\ref{prop:faceideal}.
+
+To see this, let $z=\sum_{F\in\mathcal F}F$. In a $2$-cycle the
+coefficients of faces sharing an edge agree, since their induced edge
+orientations are opposite. The dual graph is connected, so
+$\ker\partial_2=\Z z$. The homomorphism $\varphi:C_2\to J$ given by
+$F\mapsto(1-\beta)s_F$ is surjective by Proposition~\ref{prop:faceideal}
+and equivariant since $G$ preserves orientation and commutes with $\beta$.
+Each vertex lies on seven faces, whence
+$\varphi(z)=7(1-\beta)\sum_{x\in V}x=0$. Thus $\varphi$ factors uniquely
+through $\partial_2$ as asserted.
+
+For $c=\sum_F n_F F$ put $m_x(c)=\sum_{F\ni x}n_F$. Then
+\[
+ \partial_2 c\in\ker\bar\varphi
+ \quad\Longleftrightarrow\quad m_x(c)=m_{\beta x}(c)
+ \quad\text{for all }x\in V,
+\]
+since $\varphi(c)=(1-\beta)\sum_x m_x(c)x$. Changing $c$ by $kz$
+adds $7k$ to every $m_x(c)$. The kernel is free abelian of rank
+$(56-1)-16=39$.
+
+If $\chi_S$ denotes the permutation character of a finite $G$-set $S$, the rational character of this kernel is $\chi_{\mathcal F}-1-\chi_V+\chi_{\mathbb P^1(\F_7)}$. In fact $B_1\cong\Z[\mathcal F]/\Z z$, and $J$ has finite index in $(1-\beta)\Z[V]$. The kernel of $1-\beta$ has as basis the eight orbit sums of $\beta$, one for each line in $\F_7^2$.
+
+We next determine the powers of the whole augmentation ideal in this
+example. For Alexander quandles on abelian groups $M$ with defining automorphism $t$
+and $(1-t)M$ a finite $p$-group, Zhang proved that these powers
+have zero intersection \cite[Theorem~4.1]{Zhang}. In the present family
+all the powers coincide.
+\begin{proposition}\label{prop:perfect-delta}
+Let $P$ be a connected quandle. If $\Inn(P)$ is perfect, then
+$\Delta(P)^2=\Delta(P)$.
+\end{proposition}
+\begin{proof}
+Put $\Delta=\Delta(P)$, and let $A=\Delta/\Delta^2$ as an abelian
+group. Inner automorphisms preserve both $\Delta$ and $\Delta^2$,
+hence act on $A$. For $c\in\Delta$ and $y,z\in P$ we have
+\[
+ R_y(c)-R_z(c)=c(y-z)\in\Delta^2 .
+\]
+Thus all $R_y$ induce the same automorphism of $A$; the image of
+$\Inn(P)$ is cyclic. A perfect group has trivial abelian image.
+Applying $R_y$ to $x-y$ now gives
+$(x*y)-y\equiv x-y\pmod{\Delta^2}$, since $y*y=y$.
+By connectedness these congruences imply $x-z\in\Delta^2$ for
+all $x,z\in P$. The differences generate $\Delta$.
+\end{proof}
+For $E$ of characteristic $7$ take $H=\operatorname{diag}(2,4)\in
+\SL_2(E)$. With $[g,h]=ghg^{-1}h^{-1}$ we have
+$[H,U(t)]=U(3t)$ and $[H,L(t)]=L(t)$.
+Thus the commutator subgroup contains all the elementary generators in
+Proposition~\ref{prop:PSL}, so $\SL_2(E)$ and its quotient
+$\PSL_2(E)$ are perfect. The proposition applies to each $Q(E)$,
+in particular to $Q_{24}$. Hence
+$\Delta(Q(E))^n=\Delta(Q(E))$ for every $n\ge1$:
+at each multiplication, the product of the two additive subgroups
+$\Delta$ is again $\Delta$, for any placement of parentheses.
+\subsection{A matrix quandle of order \texorpdfstring{$42$}{42} and its extensions}\label{sec:matrix42}
+For a determinant-one matrix of trace $t$ we have $\operatorname{tr}(X^2)=t^2-2$. In $\F_7$ the roots of $t^2=2$ are $\pm3$. For either trace the characteristic equation of $X^2$ gives $X^4=-I$, while $X^2=tX-I$ is nonscalar. This supplies a class of right translations of projective order four. Take
+\[
+ Q_{42}=\{X\in\SL_2(\F_7):\operatorname{tr}X=3\},\qquad X*Y=YXY^{-1}.
+\]
+It is closed under each conjugation and its inverse. Put $k_a=a(3-a)-1$.
+For $a=0,\ldots,6$ the values of $k_a$ are $6,1,1,6,2,3,2$. The
+determinant condition on $\left(\begin{smallmatrix}a&b\\c&3-a\end{smallmatrix}\right)$ gives $bc=k_a$. Thus
+its elements are precisely the $42$ distinct matrices
+\[
+ M(a,b)=\begin{pmatrix}a&b\\ k_a/b&3-a\end{pmatrix},
+ \qquad a\in\F_7,\quad b\in\F_7^\times .
+\]
+Proposition~\ref{fam:four} below will show that $Q_{42}$ is connected and
+has the same inner group $\PSL_2(\F_7)$ as $Q_{24}$.
+
+We regard each $M(a,b)$ as a basis element of $\Z[Q_{42}]$. Put $R=\{1,2,4\}$, $N=\{3,5,6\}$.
+
+\begin{proposition}\label{mat:bad42}
+The element
+\[
+ u=\sum_{b\in R}(M(0,b)+M(3,b))-
+   \sum_{b\in\F_7^\times}(M(1,b)+M(2,b))+2\sum_{b\in N}M(5,b)
+\]
+is a nonzero idempotent of augmentation zero in $\Z[Q_{42}]$.
+\end{proposition}
+\begin{proof}
+Its coefficient at $M(0,1)$ is $1$ and $\varepsilon(u)=6-12+6=0$.
+Conjugation by $\operatorname{diag}(2,4)$ and by
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+acts on the parameters by
+\[
+ (a,b)\longmapsto(a,4b),\qquad
+ (a,b)\longmapsto(3-a,-k_a/b),
+\]
+respectively. Multiplication by $4$ cycles each of $R,N$. The second
+map sends $a$ to $3-a$ and sends the square class of $b$ to that of
+$-k_a/b$. These two operations give the eight orbits $O_i$ below.
+In the table $aB$ denotes $\{a\}\times B$, and $z_i$ is a representative
+of $O_i$. Put
+\[
+ s_i=\sum_{(a,b)\in O_i} M(a,b),\qquad v=s_0-s_2-s_3,\qquad u=v+2s_7.
+\]
+The two conjugations fix each $s_i$, so every product in the table has constant coefficients on each $O_i$. For a candidate $v+t s_7$, augmentation already determines $t$: the first three orbits used in $v$ have size six and $O_7$ has size three, giving $-6+3t=0$. It remains to check the eight coefficients of the square.
+
+To apply~\eqref{eq:conj-coeff}, take $z=M(a,b)$ and $y=M(r,s)$, and put
+$c=k_a/b$, $t=k_r/s$, $h=3-r$. The first row of $y^{-1}$ is $(h,-s)$. Multiplying it by $zy$ gives the first row $(a',b')$ of $y^{-1}zy=M(a',b')$, where
+\[
+ a'=a+(2a-3)st-rsc+htb,\qquad
+ b'=h^2b+hs(2a-3)-s^2c .
+\]
+Summing over $0\le r\le6$, $1\le s\le6$ gives the following
+coefficients at $M(a,b)$, where $(a,b)=z_i$.
+\[
+\begin{array}{c|l|c|r r r|r}
+i&O_i&z_i&v^2&vs_7+s_7v&s_7^2&u^2\\ \hline
+0&0R\cup3R&(0,1)& 1&-2&1&1\\
+1&0N\cup3N&(0,3)&-2& 1&0&0\\
+2&1R\cup2N&(1,1)& 3&-2&0&-1\\
+3&1N\cup2R&(1,3)& 1&-1&0&-1\\
+4&4R\cup6N&(4,1)& 4&-2&0&0\\
+5&4N\cup6R&(4,3)& 2&-1&0&0\\
+6&5R      &(5,1)& 0& 0&0&0\\
+7&5N      &(5,3)&-6& 2&1&2
+\end{array}
+\]
+For example, take $z_0=(0,1)$. The right factors $y=M(r,s)$ that
+contribute have $(r,s)$ in $O_0,O_2,O_3$ or $O_7$. For each of these
+orbits the list gives, in lexicographic order of $(r,s)$, the orbit
+index of $y^{-1}M(0,1)y$.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+0 &(0,6,5,5,3,2)&2 &(1,1,7,2,0,3)\\
+3 &(0,3,2,1,7,1)&7 &(5,7,4)
+\end{array}
+\]
+The coefficients of $v$ are $1$ on $O_0$, $-1$ on $O_2,O_3$ and zero
+elsewhere. The coefficients of $s_7$ are the indicator of $O_7$.
+Thus, at $z=M(0,1)$ the list gives
+\[
+ (v^2)_z=-1+1+1=1,\quad (vs_7)_z=0,\quad
+ (s_7v)_z=-1-1=-2,\quad (s_7^2)_z=1 .
+\]
+The last column follows from $u^2=v^2+2(vs_7+s_7v)+4s_7^2$.
+Reading its coefficients gives $u^2=s_0-s_2-s_3+2s_7=u$.
+\end{proof}
+Extending the field gives the following family of matrix quandles.
+
+\begin{proposition}\label{fam:four}
+Let $q=7^m$, $m\ge1$. The conjugation quandle
+\[
+ C_q=\{X\in\SL_2(\F_q):\operatorname{tr}X=3\}
+\]
+is connected, has order $q(q+(-1)^m)$ and has inner group
+$\PSL_2(\F_q)$. Its right translations have order $4$, and
+$\qid(C_q)$ fails.
+\end{proposition}
+\begin{proof}
+The prime subfield gives an embedding $Q_{42}\hookrightarrow C_q$;
+the idempotent of Proposition~\ref{mat:bad42} retains its coefficients
+under this embedding. Let $H=\langle C_q\rangle$. Conjugation preserves
+trace, so $H$ is normal in $\SL_2(\F_q)$. The two matrices $A=M(0,1)$, $B=M(1,5)$ of the prime subfield
+belong to $C_q$, and
+\[
+ A^2B=\begin{pmatrix}6&3\\4&1\end{pmatrix}
+       \begin{pmatrix}1&5\\3&2\end{pmatrix}=U(1).
+\]
+Conjugating by $\operatorname{diag}(s,s^{-1})$
+gives $U(s^2)$ for $s\ne0$. Every element of $\F_q$ is a difference
+of two squares, as in Proposition~\ref{prop:PSL}, so $H$ contains all
+$U(t)$ and, by conjugation, all $L(t)$. Hence $H=\SL_2(\F_q)$.
+The conjugation action on its generating set has kernel $\{\pm I\}$.
+For $X\in C_q$, Cayley--Hamilton gives $X^4=-I$ and $X^2=3X-I$.
+The matrix $X$ is nonscalar, since its trace is $3$ rather than $\pm2$.
+As $3\ne0$, the identity $X^2=3X-I$ shows that $X^2$ is nonscalar as well.
+Thus conjugation by $X$ has order four on the generating set $C_q$.
+
+All matrices in $C_q$ have the same separable characteristic polynomial
+$f(T)=T^2-3T+1$, so they lie in a single $\operatorname{GL}_2(\F_q)$-conjugacy
+class by rational canonical form. When $f$ splits, the centralizer
+consists of the invertible diagonal matrices in an eigenbasis. Otherwise
+it is $\F_{q^2}^\times$ acting by field multiplication, whose determinant
+is the norm $s\mapsto s^{q+1}$. In both cases the determinants of the
+centralizer exhaust $\F_q^\times$ (use cyclicity in the field case).
+Thus every conjugating matrix can be multiplied by a centralizing matrix
+to give determinant one. This proves transitivity. The stabilizer in
+$\SL_2(\F_q)$ has order $q-1$ in the split case and $q+1$ otherwise.
+The discriminant $5$ is a nonsquare in $\F_7$ and becomes a square
+in $\F_{7^m}$ precisely when $m$ is even. Dividing $q(q^2-1)$ by
+the stabilizer order gives the stated cardinality.
+\end{proof}
+
+\subsection{Idempotents from cubic cosets}\label{sec:families}
+For the two face idempotents of Proposition~\ref{prop:face-lines}, right multiplication by $\alpha u+\gamma v$ acts on their span as multiplication by $\alpha+\gamma$. In the transvection quandle the three cosets of the nonzero cubes give another subring on which right multiplication acts by integers. Computing these integers will determine all idempotents in that subring.
+
+Let $q\equiv7\pmod {12}$ be a prime power, put
+$D_0=(\F_q^\times)^3$, and choose a noncube $b\in\F_q^\times$.
+For $i\in\Z/3\Z$ put $D_i=b^iD_0$ and
+\[
+ S_i=\{[(x,y)]\in Q(\F_q):xy\in D_i\},\qquad s_i=\sum_{z\in S_i}z .
+\]
+All three sets have size $(q-1)^2/6$. Hence $v_1=s_0-s_1$ and
+$v_2=s_1-s_2$ belong to the augmentation ideal.
+
+\begin{proposition}\label{fam:nineteen}
+Let $V=\Z v_1+\Z v_2$, $z=[(1,1)]$, and put $\lambda_j=(s_0s_j)_z-(s_1s_j)_z$ for $j=0,1,2$. For every $x\in V$ we have $xs_j=\lambda_j x$. In particular $V$ is a subring of rank two with product
+\[
+ xy=\ell(y)x,\qquad
+ \ell(\alpha v_1+\gamma v_2)=(\lambda_0-\lambda_1)\alpha+(\lambda_1-\lambda_2)\gamma .
+\]
+The nonzero idempotents in $V$ are precisely the elements of $\ell^{-1}(1)$. They exist if and only if $\gcd(\lambda_0-\lambda_1,\lambda_1-\lambda_2)=1$.
+\end{proposition}
+
+\begin{proof}
+Fix $j$. Right multiplication by $s_j$ commutes with the action of
+$\operatorname{diag}(t,t^{-1})$ and of
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Both matrices act by quandle automorphisms and preserve $S_j$, since
+$-1\in D_0$. The permutation $\sigma_c:[w]\mapsto[cw]$
+commutes with every right translation by linearity of $\tau_w$, and
+hence also with right multiplication by $s_j$.
+The diagonal group acts transitively at each fixed nonzero value of
+$xy$. On these products $J$ acts by negation and $\sigma_c$ by
+multiplication by $c^2$. The cyclic group $D_0$ has order
+$(q-1)/3\equiv2\pmod4$, so its squares and $-1$ generate $D_0$.
+It follows that the diagonal matrices, $J$ and the $\sigma_c$ with
+$c\in D_0$ act transitively on each $S_k$ and preserve every $s_i$.
+The diagonal group and $J$ also act transitively on the classes
+on the two axes. Thus $s_i s_j$ has constant coefficients on each
+of these four sets.
+
+Write $T_{ki}$ for its coefficient on $S_k$, with $j$ still fixed.
+As $\sigma_b$ cyclically permutes the three sets $S_i$ and commutes
+with right multiplication by $s_j$, we have $T_{k+2,i+2}=T_{ki}$
+(indices modulo three). We also have $T_{ki}=T_{ik}$.
+To see this, let $A=\operatorname{diag}(-1,1)$, acting on classes.
+It preserves each $S_i$, and $\det A=-1$ gives
+$A\tau_w A^{-1}=\tau_{Aw}^{-1}$.
+The involution $(x,w)\mapsto(A(x*w),Aw)$ therefore exchanges the
+pairs with $x\in S_i$, $w\in S_j$, $x*w\in S_k$ and those with
+$x\in S_k$, $w\in S_j$, $x*w\in S_i$. Their numbers are
+$|S_k|T_{ki}$ and $|S_i|T_{ik}$, respectively.
+The sizes agree. Thus $T$ has a common diagonal entry and a common
+off-diagonal entry, whose difference is $\lambda_j$.
+
+For $v=\sum_i a_i s_i\in V$ we have $\sum_i a_i=0$. At every
+element of $S_k$ the coefficient of $v s_j$ is consequently
+$\sum_iT_{ki}a_i=\lambda_j a_k$. On the axes the coefficients of
+$v s_j-\lambda_jv$ are constant. Their sum is zero by augmentation,
+so they vanish as well. Subtracting the actions of $s_0,s_1,s_2$ gives the stated product on $V$. The disjoint supports of the $s_i$ give linear independence of $v_1,v_2$. For $y\ne0$ in this free abelian group, $y^2=\ell(y)y$ equals $y$ precisely when $\ell(y)=1$. B\'ezout's identity gives the gcd criterion.
+\end{proof}
+
+To compute $\ell$, write $M_{ij}=(s_i s_j)_z$, so $\lambda_j=M_{0j}-M_{1j}$. A right factor in $S_j$ has the form $[(r,k/r)]$ and corresponds to $(k,h)=(k,r^2)\in D_j\times(\F_q^\times)^2$. The two choices of $r$ represent the same class. The unique left factor giving $z$ is represented by $\tau_{(r,k/r)}^{-1}(1,1)=(1-k+h,1+k-k^2/h)$. Thus
+\begin{equation}\label{eq:cubic-count}
+ M_{ij}=\sum_{k\in D_j}\sum_{h\in(\F_q^\times)^2}
+ {\bf1}_{D_i}\big((1-k+h)(1+k-k^2/h)\big).
+\end{equation}
+
+\begin{corollary}\label{cor:cubic-primes}
+For $p=7,19,67$ the nonzero idempotents in the subring $V\subset\Z[Q(\F_p)]$ form a coset of an infinite cyclic subgroup of $(V,+)$ and have augmentation zero. For every $m\ge1$ these idempotents persist in $\Z[Q(\F_{p^m})]$. The quandle $Q(\F_{p^m})$ is connected, has order $(p^{2m}-1)/2$, and its right translations have order $p$. For $p=31$ one has $\ell(V)=5\Z$.
+\end{corollary}
+\begin{proof}
+
+Formula~\eqref{eq:cubic-count} gives the following two rows, in the order $j=0,1,2$.
+\[
+\begin{array}{c|c|rrr|rrr|rrr}
+p& b&\multicolumn{3}{c|}{M_{0j}}&\multicolumn{3}{c|}{M_{1j}}
+ &\multicolumn{3}{c}{\lambda_j}\\ \hline
+7&2&1&4&2&2&0&1&-1&4&1\\
+19&2&19&14&22&15&17&13&4&-3&9\\
+31&3&45&58&48&48&41&46&-3&17&2\\
+67&2&231&242&254&237&231&225&-6&11&29
+\end{array}
+\]
+For example, at $p=19$ the six contributions to $M_{00}$, in
+increasing order of $k\in D_0$, are $4,2,6,4,2,1$.
+In the three cases with gcd one, $\ell^{-1}(1)$ is a translate of the rank-one group $\ker\ell$. At $p=7$ the solution $(1,2)$ gives $s_0+s_1-2s_2$, an idempotent with 18 terms in the same ring as \eqref{eq:six}. At $p=19$ the equation is $7\alpha-12\gamma=1$, with solutions
+$(\alpha,\gamma)=(7+12n,4+7n)$, $n\in\Z$. At $p=31$ the two coefficients are $-20$ and $15$, giving $\ell(V)=5\Z$. After extending coefficients to $\Z[1/5]$, the same identity makes $(s_2-s_0)/5$ a nonzero idempotent of augmentation zero. At $p=67$ the equation is $-17\alpha-18\gamma=1$,
+with solutions $(1+18n,-1-17n)$. In particular $s_0-2s_1+s_2$ is
+an idempotent. Distinct solutions give distinct elements.
+
+Inclusion of the prime field embeds $Q(\F_p)$ in $Q(\F_{p^m})$,
+preserving all these elements. Connectedness follows from
+Proposition~\ref{prop:PSL} and the cardinality from the definition.
+The identity $\tau_w^d(a)=a+d\det(a,w)w$ gives $R_{[w]}^p=1$.
+For $a,w$ independent, $a+d\det(a,w)w=\pm a$ requires $p\mid d$,
+so $R_{[w]}$ has order $p$.
+\end{proof}
+
+The transvection families for $p=7,19,67$ and the matrix family of Proposition~\ref{fam:four} have right translations of orders $7,19,67,4$, respectively. Members of distinct families cannot embed in one another.
+On an embedded subquandle both translation identities would hold, and
+their coprime exponents would force every right translation of the source
+to be the identity. Each source is connected and has more than one element.
+% классы сопряжённости в A_5, квандл Q_27, связные точные квандлы Q_1 и Q_2
+\section{Quandles with isomorphic inner groups}\label{sec:inn-independence}
+\subsection{Two finite quandles with inner group \texorpdfstring{$A_5$}{A5}}
+Let $C$ be the conjugacy class of $(12345)$ in $A_5$, and let $D$
+be the set of products of two disjoint transpositions in $A_5$.
+Both $C$ and $C\cup D$ are closed under conjugation by every element
+of $A_5$. With the operation $x*y=yxy^{-1}$ they are therefore
+subquandles of $\Conj(A_5)$. Put $Q_{27}=C\cup D$. We shall show
+that $\qid(C)$ holds and that $\qid(Q_{27})$ fails.
+Permutations are composed from right to left.
+
+\begin{lemma}\label{lem:inn-A5}
+The quandles $C$ and $Q_{27}$ are faithful, have orders $12$
+and $27$, respectively, and both have inner group isomorphic to $A_5$.
+\end{lemma}
+\begin{proof}
+A permutation $g$ commuting with the 5-cycle $a=(12345)$ is determined
+by its value at $1$, since it must send $a^i(1)$ to $a^i(g(1))$.
+Thus its centralizer consists of its five powers, all even, and
+$|C|=60/5=12$. To specify a double transposition choose its fixed
+point and a partition of the remaining four letters into two pairs.
+Hence $|D|=5\cdot3=15$.
+
+The subgroup $\langle C\rangle$ is normal in $A_5$. It contains
+$a(13542)=(143)$, since $(13542)=(235)a(235)^{-1}$.
+All 3-cycles are conjugate to $(143)$ in $A_5$: an odd
+conjugating permutation can be multiplied on the right by the
+transposition of the two letters fixed by $(143)$. To see that the 3-cycles generate $A_5$, write any even permutation as a product of transpositions and group them in pairs. A pair with one common letter is a 3-cycle, a repeated
+transposition cancels, and $(ab)(cd)=(acb)(acd)$ for distinct
+letters. It follows that $\langle C\rangle=A_5$.
+A central element preserves the support of each 3-cycle. It therefore
+preserves every three-element subset and fixes every letter, since
+the intersection of the triples containing a given letter is that
+singleton. Thus $Z(A_5)=1$.
+
+For $X=C$ or $Q_{27}$, the kernel of conjugation
+$A_5\to\operatorname{Sym}(X)$ centralizes $C$; it therefore
+centralizes $\langle C\rangle=A_5$ and is trivial. Since $X$
+generates $A_5$, the image is generated by the $R_x,\ x\in X$,
+and equals $\Inn(X)$. Under this identification $R_x$ is the image of $x$, proving faithfulness.
+The orbits on $C\cup D$ are precisely $C$ and $D$: all double
+transpositions are conjugate in $S_5$, and the centralizer of
+$(12)(34)$ contains the odd permutation $(12)$. Thus its
+$S_5$-class is also a single $A_5$-class.
+\end{proof}
+
+In a formal sum of permutations each term denotes a basis element of the quandle ring. Thus $(24)(35)$ is one basis element, and its product with $y$ on the right is $y(24)(35)y^{-1}$.
+
+\begin{lemma}\label{lem:inn-C12-K}
+The quandle $C$ satisfies $\qid$.
+\end{lemma}
+\begin{proof}
+We first prove that the augmentation ideal of $\F_2[C]$ has no
+nonzero idempotents. The elements of $C$ are $r_1,\ldots,r_6$
+and their inverses, where
+\[
+\begin{array}{lll}
+ r_1=(12345),&r_2=(12453),&r_3=(12534),\\
+ r_4=(13254),&r_5=(13425),&r_6=(14235).
+\end{array}
+\]
+For each $r_j$ the permutation taking $1,2,3,4,5$ to its successive
+letters is even. Reversing the last four letters is even as well,
+so $r_j^{-1}\in C$. The twelve cycles are distinct.
+Put $v_j=r_j+r_j^{-1}$, and let $S$ be their
+$\F_2$-linear span. Since $r_j$ commutes with its inverse,
+each of $r_j$ and $r_j^{-1}$ occurs twice in $v_j^2$;
+hence $v_j^2=0$. Conjugation by $A_5$ is transitive on the six
+pairs $\{r_j,r_j^{-1}\}$. Conjugation by $r_1$ fixes the first
+pair and induces the cycle $(2\ 6\ 3\ 4\ 5)$ on the others.
+The action on the pairs is therefore doubly transitive. Relabelling
+the letters of the cycles gives $v_1v_2=v_2v_1=v_5+v_6$.
+Every ordered pair of distinct indices is conjugate to $(1,2)$,
+so $v_iv_j=v_jv_i$ for all $i,j$. By bilinearity and
+characteristic two, $s^2=0$ for every $s\in S$.
+
+Let $u^2=u$ and $\varepsilon(u)=0$ in $\F_2[C]$. Let $k$
+be the number of pairs on which the two coefficients sum to $1$.
+The augmentation condition makes $k$ even. If $k=0$, then
+$u\in S$ and $u=u^2=0$. Otherwise $k=2,4$ or $6$.
+After conjugation we may take the exceptional pairs to be the first
+$k$: for $k=2$ use double transitivity, and for $k=4$ apply
+it to the two pairs in the complement. Thus
+\[
+ b_k=\sum_{j=1}^k r_j,\qquad
+ u=b_k+s,\qquad s=\sum_{j=1}^6\alpha_jv_j .
+\]
+Since $s^2=0$, idempotence is equivalent to
+\begin{equation}\label{eq:inn-linear}
+ b_ks+sb_k+s=b_k+b_k^2.
+\end{equation}
+The following coefficients of \eqref{eq:inn-linear}, obtained
+from \eqref{eq:conj-coeff} in $\F_2$, suffice:
+\[
+\begin{array}{c|c|l|c}
+ k&z&\text{left-hand side}&\text{right-hand side}\\\hline
+ 2&r_1&\alpha_5&0\\
+ 2&r_3&\alpha_3+\alpha_4+\alpha_6&0\\
+ 2&r_6&\alpha_2+\alpha_4+\alpha_6&1\\
+ 2&r_5^{-1}&\alpha_2+\alpha_3+\alpha_5&0\\\hline
+ 4&r_1&\alpha_3+\alpha_5+\alpha_6&0\\
+ 4&r_2^{-1}&\alpha_3+\alpha_5+\alpha_6&1\\\hline
+ 6&r_2&\alpha_1+\alpha_3+\alpha_4+\alpha_5+\alpha_6&1\\
+ 6&r_2^{-1}&\alpha_1+\alpha_3+\alpha_4+\alpha_5+\alpha_6&0
+\end{array}
+\]
+For example, take $k=2$, $z=r_6$. Of the products
+$r_i*r_j^{\pm1}$ with $i\le2$, precisely $r_2*r_1$ and
+$r_2*r_4$ give $z$. Among $r_j^{\pm1}*r_i$ with $i\le2$,
+the two products are $r_1^{-1}*r_2$ and $r_2*r_1$.
+The coefficient at $z$ is therefore $\alpha_1+\alpha_4$
+in $b_2s$, $\alpha_1+\alpha_2$ in $sb_2$, and $\alpha_6$
+in $s$. On the right only $r_2*r_1$ contributes.
+For $k=2$, adding the four displayed equations gives $0=1$.
+For either $k=4$ or $k=6$ the two displayed equations have
+the same left-hand side and distinct right-hand sides.
+This proves the assertion over $\F_2$.
+
+Now suppose $u\in\Z[C]$ is an idempotent of augmentation zero.
+Its image in $\F_2[C]$ is zero. If $u\ne0$, let $2^m$
+be the largest power of two dividing all its coefficients.
+Then $m\ge1$, and all coefficients of $u=u^2$ are divisible
+by $2^{2m}$, contradicting the choice of $m$.
+\end{proof}
+
+\begin{lemma}\label{lem:inn-Q27-notK}
+The ring $\Z[Q_{27}]$ contains a nonzero idempotent of augmentation zero.
+\end{lemma}
+\begin{proof}
+Let $h=(13)(45)$. Conjugation by $h$ induces an involution
+$\tau$ of $\Z[Q_{27}]$ preserving multiplication. Define
+\[
+\begin{aligned}
+ d_+&=(13542)+(14352)+(24)(35)+(15)(34),\\
+ d_-&=(12453)+(13425)+(23)(45)+(13)(24),\\
+ d&=d_+-d_-,\qquad u=d+\tau d .
+\end{aligned}
+\]
+The four 5-cycles appearing here occur in the list used in
+Lemma~\ref{lem:inn-C12-K} or among their inverses. We have
+$\varepsilon(u)=0$ and $\tau u=u$. Since $h$ commutes with
+$(15)(34)$, its coefficient in $u$ is $2$.
+
+We sum over the orbits $O$ of $\tau$.
+Formula~\eqref{eq:conj-coeff} gives the following sums.
+\[
+\begin{array}{l|r r r}
+ O&\lambda_O(d_+u)&\lambda_O(d_-u)&\lambda_O(d)\\\hline
+ (12345),(15432)&0&0&0\\
+ (12453),(13254)&0&1&-1\\
+ (12534),(15324)&0&0&0\\
+ (13542),(14523)&1&0&1\\
+ (13425),(15243)&-2&-1&-1\\
+ (14352),(14235)&1&0&1\\
+ (23)(45),(12)(45)&0&1&-1\\
+ (24)(35),(14)(25)&-1&-2&1\\
+ (25)(34),(15)(24)&0&0&0\\
+ (12)(34),(15)(23)&-1&-1&0\\
+ (12)(35),(14)(23)&1&1&0\\
+ (13)(45)&-1&-1&0\\
+ (13)(24),(13)(25)&1&2&-1\\
+ (14)(35)&0&0&0\\
+ (15)(34)&1&0&1
+\end{array}
+\]
+For instance, in the last row put $z=(15)(34)$, so $O=\{z\}$.
+The terms of $d_+$ at $(24)(35)$ and $z$ contribute respectively
+$u_{(12)(45)}=-1$ and $u_z=2$ to $(d_+u)_z$.
+For $d_-$ only the term at $(13)(24)$ contributes, giving
+$u_{(15243)}+u_{(14)(25)}=-1+1=0$. These terms are obtained by
+retaining the $y\in\supp(u)$ for which $y^{-1}zy$ occurs in
+$d_+$ or $d_-$.
+
+Subtracting the second numerical column from the first gives $\lambda_O(du)=\lambda_O(d)$ on each
+orbit. For $z\in O$ the coefficient of $f+\tau f$ at $z$
+is $(2/|O|)\lambda_O(f)$. Hence $du+\tau(du)=d+\tau d$, and
+\[
+ u^2=(d+\tau d)u=du+\tau(du)=d+\tau d=u .
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:inn-does-not-determine-K}
+There is no isomorphism-closed class of groups $\mathcal D$ such that for every finite
+faithful quandle $Q$ one has $\qid(Q)$ if and only if
+$\Inn(Q)\in\mathcal D$.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:inn-A5}--\ref{lem:inn-Q27-notK} the two
+quandles $C,Q_{27}$ have inner groups isomorphic to $A_5$.
+A criterion of the stated kind would require $A_5\in\mathcal D$ by
+$\qid(C)$ and $A_5\notin\mathcal D$ by the failure of $\qid(Q_{27})$.
+\end{proof}
+
+For any nonzero idempotent of augmentation zero in $\Z[Q_{27}]$, the translations indexed by its support generate $A_5$. By Corollary~\ref{grp:main} and the observation following it, these translations generate a nonsolvable subgroup. A proper subgroup of $A_5$ acts as a point stabilizer in the faithful action of $A_5$ on its cosets. Its index is therefore at least five, so its order divides $60$ and is at most $12$. All groups of these orders are solvable. On the other hand, $C$ is connected with perfect inner group $A_5$, so $\Delta(C)^2=\Delta(C)$ by Proposition~\ref{prop:perfect-delta}. This equality therefore holds for both $C$ and $Q_{24}$, although only the latter has a nonzero idempotent in its augmentation ideal.
+
+\subsection{Two connected faithful quandles}\label{sec:connected-pair}
+In the finite pair above, $C$ is connected, whereas the idempotent of Lemma~\ref{lem:inn-Q27-notK} has nonzero coefficients on both orbits of $Q_{27}=C\cup D$. To obtain a pair in which both quandles are connected, consider the map $x\mapsto R_x$. For a connected faithful quandle it identifies $Q$ with a single conjugacy class in $\Inn(Q)$, since $R_{g(x)}=gR_xg^{-1}$. This class generates $\Inn(Q)$. Conversely, in a group $G$ with trivial centre, every generating conjugacy class is a connected faithful quandle with inner group $G$. We construct two such classes in one group.
+
+\begin{theorem}\label{thm:connected-pair}
+There are two countably infinite, finitely generated, connected faithful quandles $Q_1,Q_2$ with isomorphic inner groups such that $\qid(Q_1)$ holds and $\qid(Q_2)$ fails.
+\end{theorem}
+
+The construction uses a family of copies of $\Inn(Q_{24})$ indexed by
+a subset of the real line. We need two elements $a,b$ of the group acting on the
+indices, each of which normally generates that group. Every conjugate
+of $a$ will move all indices to the right by a uniform positive amount.
+This will allow us to separate the finitely many terms of an idempotent
+of augmentation zero in $\Z[Q_1]$. The element $b$ will fix an index $t_0$, so that the
+copy of $\Inn(Q_{24})$ at $t_0$ can be used to embed $Q_{24}$ in $Q_2$.
+
+To construct this action, identify $\mathbb R/\Z$ with the real projective line by sending $t$ to the line through $(\cos\pi t,\sin\pi t)$. Write $c(t)=t+1$. Every projective transformation induced by a real matrix of determinant one lifts to increasing homeomorphisms of $\mathbb R$ commuting with $c$. Two lifts of the same transformation differ by a power of $c$.
+
+\begin{lemma}\label{lem:two-lifts}
+There is a two-generator group $L$ of such lifts and elements $a,b\in L$ with the following properties. Each of $a,b$ normally generates $L$, $b$ fixes a point $t_0$, and each conjugate $\ell$ of $a$ satisfies $\ell(t)>t+7$ on $\mathbb R$. The action of $L$ on the orbit $I=L\cdot t_0$ is faithful, and $\qid(\Conj(L))$ holds.
+\end{lemma}
+\begin{proof}
+Put $s=1+\sqrt2$ and take the matrices
+\[
+ A=\begin{pmatrix}0&-1\\1&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&-s^{-1}\\s&\sqrt2\end{pmatrix}.
+\]
+Let $U,V$ be their projective lifts taking $0$ to $1/2$, and put $L=\langle U,V\rangle$. We claim that
+\[
+ U^3=V^4=c,\qquad (UV)^4=c^3.
+\]
+The traces of $A,B,AB$ are $1,\sqrt2,-\sqrt2$, respectively, and all three lower left entries are positive. A determinant-one matrix $M$ of trace $2\cos\theta$, $0<\theta<\pi$, with this sign is conjugate by an orientation-preserving linear map to rotation through $\theta$. To see this, take the positively oriented basis $v,(Mv-\cos\theta\,v)/\sin\theta$, where $v=(1,0)$, and apply the characteristic equation of $M$. The lift conjugate to translation by $\theta/\pi$ advances each point by less than one full turn and is determined by that condition. Now $U(0)=V(0)=1/2$ and $UV(0)=3/4$, since $A(0,1)=(-1,1)$. The three angles are $\pi/3,\pi/4,3\pi/4$, giving the claimed powers.
+
+Take $b=UV^{-1}$, $t_0=\tfrac12$, and $a=bc^8$. Then $b(t_0)=t_0$. In the quotient by the normal closure of $b$, the common image of $U,V$ has equal third and fourth powers, hence is trivial. In the abelianization, write $u,v$ for the images of $U,V$. From $3u=4v$ we get $u=4d,\ v=3d$, where $d=u-v$. The last power relation gives $28d=36d$, hence $8d=0$. Since $c=U^3$, the image of $c^8$ is $96d=0$ in the abelianization. In the quotient by the normal closure of $a$, the image of $b=c^{-8}a$ is central. As its conjugates generate the quotient, the quotient is abelian. There the image of $c^8$ is trivial, so the image of $b$ is trivial as well. This proves the assertion about normal generation.
+
+As $b$ fixes $t_0+n$ for every integer $n$ and is increasing, $b(t)>t-1$ everywhere. It follows that $a(t)>t+7$, and for $d\in L$ we have $dad^{-1}(t)>d(d^{-1}(t)+7)=t+7$. The orbit of $t_0$ under $V$ projects to four distinct points of the projective line. If an element of $L$ fixes $I$ pointwise, its projective transformation fixes these four points and is therefore the identity. That element is a power of $c$ fixing $t_0$, hence is the identity.
+
+Finally, the projective image of $L$ is residually solvable. All entries belong to $R=\Z[\sqrt2]$, since $s^{-1}=\sqrt2-1$. The ideal $\mathfrak p=(\sqrt2)$ is prime, since $R/\mathfrak p\cong\F_2$. In particular, $\SL_2(R/\mathfrak p)\cong S_3$ is solvable. The successive kernels modulo $\mathfrak p^n$ have abelian layers, by multiplication of matrices congruent to the identity. Thus the images modulo $\mathfrak p^n$, also after quotienting by the scalar matrices $\{\pm I_2\}$, are solvable. Since $\mathfrak p^{2n}=2^nR$, the intersection of their kernels on the projective image is trivial: a matrix congruent to a sign of $I_2$ at every level has one fixed sign at arbitrarily large levels and equals that sign of $I_2$. The kernel of the projective action of $L$ is central. The projective image contains no nontrivial perfect subgroup, since such a subgroup maps trivially to each solvable quotient. A perfect subgroup of $L$ would therefore lie in its centre and be trivial. Theorem~\ref{grp:obstruction} gives $\qid(\Conj(L))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:connected-pair}]
+Take $H=\Inn(Q_{24})\cong\PSL_2(\F_7)$. This group is perfect by the elementary matrix calculation in Section~\ref{sec:filtration}. It has trivial centre: a central element fixes each right translation under conjugation and therefore fixes every point of the faithful quandle $Q_{24}$. Fix $h\in H$ in the class of its right translations. That class is isomorphic to $Q_{24}$.
+
+Let $H^{(I)}$ be the group of finitely supported functions $I\to H$, with pointwise multiplication. The action is $(\ell f)(j)=f(\ell^{-1}j)$. With multiplication $(f,t)(g,\ell)=(f(tg),t\ell)$, set
+\[
+ G=H^{(I)}\rtimes L,\qquad
+ Q_1=\operatorname{Cl}_G(a),\qquad Q_2=\operatorname{Cl}_G(h_{t_0} b),
+\]
+where $\operatorname{Cl}_G$ denotes a conjugacy class, $H_{t_0}$ is the copy of $H$ at $t_0$, and $h_{t_0}$ denotes $h$ in that copy. An element centralizing the base group must preserve every factor $H_j$; its image in $L$ then fixes $I$ pointwise. By Lemma~\ref{lem:two-lifts} it lies in the base, whose centre is trivial. Hence $Z(G)=1$.
+
+Both classes generate $G$. For $y=a$ or $h_{t_0} b$, let $N$ be its normal closure. Its image in $L$ is all of $L$. Choose $j\in I$ moved by the image of $y$; both $a$ and $b$ act nontrivially, since $U\ne V$ and the action is faithful. For $k,m\in H_j$, the element $yky^{-1}$ lies in a different factor and commutes with $H_j$. In $G/N$ its image equals the image of $k$, so the images of $k,m$ commute. As $H_j$ is perfect, $H_j\le N$. Transitivity on $I$ gives $H^{(I)}\le N$ and hence $N=G$. The observation preceding the theorem now proves connectedness, faithfulness and the two identifications of inner groups.
+
+Since $b(t_0)=t_0$, it commutes with $H_{t_0}$. Conjugation by $H_{t_0}$ thus puts $k_{t_0} b$ in $Q_2$ for every $k\in\operatorname{Cl}_H(h)$. The map $k\mapsto k_{t_0} b$ is injective and
+\[
+ (k_{t_0} b)*(m_{t_0} b)=(m k m^{-1})_{t_0} b .
+\]
+Consequently $Q_2$ contains $Q_{24}$, and~\eqref{eq:six} gives a nonzero idempotent of augmentation zero in $\Z[Q_2]$.
+
+It remains to prove $\qid(Q_1)$. Let $w^2=w$ and $\varepsilon(w)=0$ in $\Z[Q_1]$. Projection $G\to L$ induces a ring homomorphism $\Z[Q_1]\to\Z[\Conj(L)]$ preserving augmentation. The image of $w$ is zero by Lemma~\ref{lem:two-lifts}. Thus among the terms $(f,t)$ of $w$ with any given $t\in L$, the coefficients sum to zero. For $r\in\mathbb R$, collect terms with the same $t$ and the same values of $f(j)$ for all $j\le r$ in $I$. For sufficiently small $r$ the sum in each such class is zero, since only finitely many indices occur in the functions in $\supp w$.
+
+Suppose these sums vanish for $r$. Right multiplication by $y=(g,\ell)\in Q_1$ conjugates each basis element according to
+\[
+ y(f,t)y^{-1}
+  =\bigl(g\,(\ell f)\,((\ell t\ell^{-1})g^{-1}),\,\ell t\ell^{-1}\bigr).
+\]
+For fixed $y,t$, the only factor depending on $f$ is $\ell f$. Since $\ell$ is conjugate to $a$, the inequality $j\le r+7$ implies $\ell^{-1}j\le r$. Each class collected at $r$ is therefore mapped into one class at $r+7$. All coefficient sums at $r+7$ vanish for $w\,y$, hence by bilinearity for $w^2=w$. Iteration eventually distinguishes all terms in the finite support of $w$. Each coefficient is zero.
+
+The orbit $I$ is infinite since it contains $t_0+\Z$. The group $G$ is infinite and is finitely generated by $U,V$ and generators of $H_{t_0}$. Each quandle is countable. A finite quandle has finite inner group, so both are infinite. A finite subset of each generating class generates $G$ as a group. The subquandle it generates contains the orbit of each of its points under $G$ and hence is the whole class.
+\end{proof}
+
+Can two finite connected faithful quandles have isomorphic inner groups and different answers to the augmentation conjecture? For the prescribed inner group $A_5$, this is equivalent to asking whether $\qid$ fails on the class of three-cycles or on the class of double transpositions. Every nonidentity class generates $A_5$ by simplicity. The only other nonidentity classes are the two classes of five-cycles. Conjugation by an odd permutation interchanges them, so Lemma~\ref{lem:inn-C12-K} gives $\qid$ for both.
+% медиальные ретракты, квандл трилистника, носители идемпотентов, порядки конечных квандлов, конечные подквандлы, правые трансляции бесконечного порядка, внутренние группы без кручения
+\section{Consequences and further questions}\label{sec:scope}
+\subsection{Medial retracts}
+A quandle is medial if $(x*y)*(z*t)=(x*z)*(y*t)$ for all $x,y,z,t$. Ta's theorem \cite[Theorem~6.7]{Ta} applies when $\Ret^n(Q)$ is medial for some $n\ge0$. We compare this hypothesis with solvability of the inner group.
+
+\begin{proposition}\label{prop:retract}
+If $\Ret^n(Q)$ is medial, then $\Inn(Q)$ is solvable of derived length at most $n+2$. There is a quandle with solvable inner group for which no iterated retract is medial.
+\end{proposition}
+\begin{proof}
+Write $G=\Inn(Q)$. The action of $G$ by conjugation on $\{R_x:x\in Q\}$ has kernel $Z(G)$, since the $R_x$ generate $G$. The image of this action is $\Inn(\Ret(Q))$. Thus passing to the retract replaces $G$ by $G/Z(G)$.
+
+Suppose first that $Q$ is medial. For fixed $y,z,t$, mediality says $R_{z*t}R_y=R_{y*t}R_z$. Substituting $R_{z*t}=R_tR_zR_t^{-1}$ and cancelling $R_t$ on the left gives
+\[
+ R_zR_t^{-1}R_y=R_yR_t^{-1}R_z .
+\]
+Upon right multiplication by $R_t^{-1}$ we see that the elements $R_yR_t^{-1}$ commute for a fixed $t$. They generate $D=\langle R_yR_z^{-1}:y,z\in Q\rangle$, since $R_yR_z^{-1}=(R_yR_t^{-1})(R_zR_t^{-1})^{-1}$. The identity $gR_yg^{-1}=R_{g(y)}$ gives $D\mathrel{\trianglelefteq}G$. All $R_y$ have the same image in $G/D$, so $G/D$ is cyclic. It follows that $G'\subseteq D$ and $G''=1$. Finally, if $H/Z(H)$ has derived length $d$, then $H^{(d)}\subseteq Z(H)$ and $H^{(d+1)}=1$. Applying this observation $n$ times proves the bound.
+
+Take now $Q=\Conj(S_3)$. Its inner group is $S_3$ and the translation map $Q\to\Ret(Q)$ is an isomorphism, since $Z(S_3)=1$. In the identity above the choice $t=1$ would imply that every two right translations commute. They generate $S_3$, so $Q$ is not medial. Every iterated retract is isomorphic to $Q$.
+\end{proof}
+Over $\Z$, Proposition~\ref{grp:local} therefore recovers and extends the augmentation conclusion of \cite[Theorem~6.7]{Ta}. Ta also determines which integral domains have the augmentation property for every quandle in his class. Earlier special cases include Alexander quandles for which the image of $1-\varphi$ in the underlying abelian group is a finite $p$-group \cite{Zhang}. For semi-latin Takasaki quandles and for commutative medial quandles, all nonzero integral idempotents are basis elements \cite{ETV}. Prime-order Alexander quandles may have infinitely many idempotents of augmentation one \cite{KS}.
+
+\subsection{A 24-element quotient of the trefoil quandle}
+Let
+\[
+ P=\{(r,s)\in\Z^2:\gcd(r,s)=1\}/\{\pm1\},\qquad
+ R_{[w]}([v])=[v]*[w]=[\tau_w(v)],\quad \tau_w(v)=v+\det(v,w)w .
+\]
+The elements of $P$ correspond to isotopy classes of unoriented essential simple closed curves on a torus. Under this correspondence the operation is a Dehn twist. The map $(r,s)\mapsto(r,-s)$ interchanges the two sign conventions for the twist. Niebrzydowski and Przytycki identified $P$ with the fundamental quandle of the trefoil \cite[Theorem~3.1]{NP}. Kapari, Saraf and Singh proved that every nonzero idempotent of $\Z[P]$ is a basis element \cite[Theorem~6.5 and Corollary~6.6]{KSS}. The assertion about augmentation also follows from Proposition~\ref{grp:local}.
+
+\begin{proposition}\label{prop:slopes}
+The quandle $P$ satisfies $\qid(P)$. Writing $\bar n$ for the class of $n\in\Z$ modulo $7$, the map
+\[
+ \pi_Q:P\longrightarrow Q_{24},\qquad [(r,s)]\longmapsto[(\bar r,\bar s)]
+\]
+is a surjective quandle homomorphism.
+\end{proposition}
+\begin{proof}
+Consider $\iota_{\Z}:P\to\Conj(\SL_2(\Z))$, $[w]\mapsto \tau_w$. The identities $\tau_{-w}=\tau_w$ and $\tau_{gw}=g\tau_wg^{-1}$ show that $\iota_{\Z}$ is well defined and preserves the operation. Over $\mathbb Q$ the image of $\tau_w-I$ is $\mathbb Qw$. The only primitive integral pairs on this line are $w$ and $-w$, so $\iota_{\Z}$ is injective.
+
+Put $G=\SL_2(\Z)$ and $G_m=\{A\in G:A\equiv I\pmod{2^m}\}$ for $m\ge1$. Then $\bigcap_{m\ge1}G_m=\{I\}$ and $G/G_1$ embeds in $\SL_2(\F_2)\cong S_3$. The congruence
+\[
+ (I+2^mB)(I+2^mC)\equiv I+2^m(B+C)\pmod{2^{m+1}}
+\]
+shows that $G_m/G_{m+1}$ is abelian. By induction each $G/G_m$ is solvable, so $G$ is residually solvable. A perfect subgroup of $G$ has trivial image in every solvable quotient $G/G_m$. Since $\bigcap_m G_m=1$, $G$ has no nontrivial perfect subgroup. Theorem~\ref{grp:obstruction} gives $\qid(\Conj(G))$, and the embedding $\iota_{\Z}$ gives $\qid(P)$.
+
+If $w=(r,s)$ is primitive, then $\bar w=(\bar r,\bar s)\ne(0,0)$. Moreover, $\overline{\tau_w(v)}=\tau_{\bar w}(\bar v)$. Thus $\pi_Q$ is a quandle homomorphism. The homomorphism $\pi_G:G\to\SL_2(\F_7)$, $A\mapsto\bar A$, is onto: its image contains the elementary matrices $U(1),L(1)$, which generate $\SL_2(\F_7)$. For $a=(1,0)$ and $g\in G$, we have $\pi_Q([ga])=[\bar g\bar a]$. Since $\SL_2(\F_7)$ acts transitively on $Q_{24}$, the map $\pi_Q$ is onto.
+\end{proof}
+
+Take $a=(1,0)$, $b=(0,1)$, and write $x=[a]$, $y=[b]$, $z=[a+b]$ in $P$. Since $\det(a,b)=1$, we have $x*y=z$, $y*z=[-a]=x$, and $z*x=y$. At each crossing in Figure~\ref{fig:trefoil}, the pair of colours $(p,q)$ changes to $(q,p*q)$. From top to bottom the pairs are
+\[
+ (x,y)\longmapsto (y,z)\longmapsto (z,x)\longmapsto (x,y).
+\]
+The colours therefore agree at the ends of the closed braid. For the corresponding arc relations on a cut diagram of the trefoil, see \cite[Fig.~4 and Proposition~4.6]{AK}. The vertices $\pi_Q(x),\pi_Q(y),\pi_Q(z)$ form the face $F_0$ and give the positive terms in~\eqref{eq:six}.
+\begin{figure}[htbp]\centering
+$\vcenter{\hbox{\begin{tikzpicture}[x=1bp,y=1bp,line width=1.05bp,line cap=round,
+                    line join=round,every node/.style={inner sep=0pt}]
+  \path[use as bounding box] (5,0) rectangle (131,120);
+  \draw (48,103) .. controls (48,120) and (24,120) .. (24,103)
+        -- (24,14) .. controls (24,-1) and (48,-1) .. (48,14);
+  \draw (88,103) .. controls (88,120) and (112,120) .. (112,103)
+        -- (112,14) .. controls (112,-1) and (88,-1) .. (88,14);
+  \foreach \xx in {24,112} {
+    \draw (\xx-2.4,55) -- (\xx,61) -- (\xx+2.4,55);
+  }
+  \foreach \topY/\midA/\midB/\botY in {103/90/86/73,73/60/56/43,43/30/26/14} {
+    \draw (48,\topY) .. controls (48,\midA) and (88,\midB) .. (88,\botY);
+  }
+  \foreach \hi/\aY/\bY/\lo in {92.423/89.357/86.643/83.577,
+                                 62.423/59.357/56.643/53.577,
+                                 32.678/29.762/27.238/24.322} {
+    \draw[white,line width=4.65bp] (77.807,\hi)
+          .. controls (71.793,\aY) and (64.207,\bY) .. (58.193,\lo);
+  }
+  \foreach \topY/\midA/\midB/\botY in {103/90/86/73,73/60/56/43,43/30/26/14} {
+    \draw (88,\topY) .. controls (88,\midA) and (48,\midB) .. (48,\botY);
+  }
+  \node at (13,59) {$x$};
+  \node at (123,59) {$y$};
+  \node at (97,73) {$z$};
+\end{tikzpicture}}}\hspace{20pt}
+  \vcenter{\hbox{\begin{tikzcd}[row sep=2.6em, column sep=4.8em]
+  P \arrow[r, two heads, "{\pi_Q}"]
+    \arrow[d, hook, "{\iota_{\Z}}"']
+    & Q_{24} \arrow[d, hook, "{\iota_7}"] \\
+  \Conj(\SL_2(\Z)) \arrow[r, two heads, "{\Conj(\pi_G)}"]
+    & \Conj(\SL_2(\F_7))
+\end{tikzcd}}}$
+\caption{A colouring of the trefoil and the homomorphism $\pi_Q:P\to Q_{24}$. The vertical maps are $\iota_{\Z}([w])=\tau_w$ and $\iota_7([\bar w])=\tau_{\bar w}$. The identity $\pi_G(\tau_w)=\tau_{\bar w}$ gives commutativity of the square.}\label{fig:trefoil}
+\end{figure}
+
+\subsection{Bounds on the support and the order}\label{sec:size}
+\begin{proposition}\label{prop:support-size}
+A nonzero idempotent of augmentation zero in an integral quandle ring has at least two coefficients of each sign. In $\Z[Q_{24}]$ the least possible support size is six.
+\end{proposition}
+\begin{proof}
+Let $u$ be such an idempotent. Suppose first that $u=v-mz$, where $m>0$, all coefficients of $v$
+are nonnegative, $v_z=0$, and $\varepsilon(v)=m$. Since $R_z$
+fixes $z$ and is injective, $(vz)_z=0$. Also $(zv)_z\le m$. Thus
+\[
+ (u^2)_z=m^2-m(zv)_z+(v^2)_z\ge0,
+\]
+contrary to $u_z=-m$.
+
+Suppose next that $u$ has a single positive coefficient. By
+Lemma~\ref{lem:translate}, its image under $x\mapsto R_x$ is a nonzero
+idempotent of augmentation zero in $\Z[\Conj(\Inn(Q))]$. Summing
+coefficients over fibres leaves at most one positive coefficient, and
+augmentation zero forces one to remain. We may therefore work in a
+conjugation quandle and write $u=mz-v$, with $v$ as above. Comparing
+coefficients at $z$ now gives
+\[
+ m=m\sum_{y:\,yz\ne zy}v_y+(v^2)_z .
+\]
+If the sum were zero, every element of $\supp u$ would commute with $z$. The orbit $\{z\}$ would then have coefficient sum $m$, contrary to Lemma~\ref{pr:orbit}. Hence the
+sum is $1$. There is a unique $x\in\supp v$ that does not commute
+with $z$, and $v_x=1$. For $y\in\supp v\setminus\{x\}$ we have
+$z*y=z$ and $y*z=y$. Neither $z*x$ nor $x*z$ equals $x$, by
+injectivity of $R_x$ and by $xz\ne zx$, respectively. It follows
+that $(zv+vz)_x=0$ and $(u^2)_x=(v^2)_x\ge0$, contrary to
+$u_x=-1$.
+
+It remains to prove the lower bound of six for $Q_{24}$. By Lemma~\ref{pr:orbit} at least one coefficient is odd. The set $S$
+of points with odd coefficient has even cardinality, and $\sum_{x\in
+S}x$ is an idempotent over $\F_2$. For $x\ne y$ let $D(x,y)$ be the
+symmetric difference of $\{x*y\}$ and $\{y*x\}$. Cancelling the
+diagonal terms in the square gives the necessary and sufficient condition
+\[
+ \mathop{\triangle}_{\{x,y\}\subset S} D(x,y)=\varnothing .
+\]
+Here $\triangle$ denotes symmetric difference, and the index runs over
+unordered pairs of distinct points. For proportional representatives,
+$x*y=x$ and $y*x=y$. For independent representatives $v,w$, put
+$h=\det(v,w)$. Equality of the two products would require
+$v+hw=\delta(w-hv)$ with $\delta=\pm1$. Comparison of coefficients gives
+$h=\delta$ and $1=-\delta h$, a contradiction in $\F_7$. Thus $|S|\ne2$.
+
+For $|S|=4$ the following finite calculation uses three choices of a
+pair. Each line through zero has only three points in $Q_{24}$, so $S$
+contains an independent pair. Choosing signs of its representatives
+and applying a determinant-one change of basis, we may take the pair
+to be $a_0=q_{10}$ and $b_t=q_{0t}$ with $t=1,2,3$. Put
+$D_t(c)=D(a_0,c)\triangle D(b_t,c)$. For the remaining two points
+$c,d$ the cardinality to be checked is
+\[
+ h_t(c,d)=|D(a_0,b_t)\triangle D_t(c)\triangle D_t(d)\triangle D(c,d)|.
+\]
+This integer is even and at most twelve. The entries count the unordered choices $\{c,d\}$ for each value of
+$h_t$. To compute a row, take $c<d$ in lexicographic order from
+\[
+ \{(0,j):1\le j\le3\}\ \cup\
+ \{(i,j):1\le i\le3,\ 0\le j\le6\},
+\]
+omitting $(1,0)$ and $(0,t)$. For each pair of columns $v,w$ in the
+formula for $h_t$, enter $v+\det(v,w)w$ and $w-\det(v,w)v$ modulo
+$7$, taking the sign that gives a representative in the displayed
+list. Count those representatives entered an odd number of times.
+\[
+ \begin{array}{c|rrrrrrr}
+ t\backslash h_t&0&2&4&6&8&10&12\\ \hline
+ 1&0&0&6&12&86&82&45\\
+ 2&0&0&11&20&96&78&26\\
+ 3&0&0&10&16&84&82&39
+ \end{array}
+\]
+Each row accounts for $\binom{22}{2}=231$ pairs and the column for
+$h_t=0$ is empty. Thus $|S|\ge6$, and equality of the integral support bound is attained by~\eqref{eq:six}.
+\end{proof}
+
+For arbitrary quandles the least possible support size is therefore between four and six. Does a support of size four or five occur?
+
+\begin{corollary}\label{cor:small-order}
+Every quandle of order less than ten satisfies $\qid$. The least order of a finite connected counterexample lies between $10$ and $24$, inclusive.
+\end{corollary}
+\begin{proof}
+We show that a connected quandle of order $n<10$ has solvable inner
+group $G$. For $n\le4$ this follows from $G\le S_n$. Suppose that
+$G$ is doubly transitive. If $x*y=x$ for some $x\ne y$, double
+transitivity gives $v*w=v$ for every pair, contrary to connectedness
+when $n>1$. For fixed $x$, the map $y\mapsto x*y$ therefore takes
+$Q\setminus\{x\}$ into itself. Its image is nonempty and invariant
+under the point stabilizer $G_x$, hence is all of $Q\setminus\{x\}$.
+Thus $Q$ is latin and $G$ is solvable by Stein's theorem, as in
+Corollary~\ref{grp:latin}.
+
+If $n=5$ or $7$, Burnside's theorem on transitive groups of prime
+degree gives that $G$ is solvable or doubly transitive. It remains
+to consider $n=6,8,9$. If $G$ preserves a partition into $r$ blocks
+of size $b$ with $r,b>1$, then $r,b\le4$. The action on the blocks
+has solvable image in $S_r$ and its kernel embeds in $S_b^r$, so $G$
+is solvable. Suppose now that $G$ is primitive and nonsolvable. By
+Burnside's $p^a q^b$ theorem, $|G|$ has at least three distinct
+prime factors. Since $|G|$ divides $n!$, one of them is $p=5$ or
+$7$. An element of order $p$ is a single $p$-cycle, since $2p>n$.
+It fixes some $x$, as $p<n$. Thus $G_x$ has an orbit of length
+at least $p$ on $Q\setminus\{x\}$.
+
+No other point can be fixed by $G_x$. Such a point $y$ would have $G_y=G_x$ by transitivity and finiteness. Equality of stabilizers defines a $G$-invariant equivalence relation, so primitivity would make all stabilizers equal. Faithfulness would make them all trivial, whereas $G_x$ contains a $p$-cycle. If $G_x$ has a second orbit in the
+complement, it is consequently the only other one and has size
+$s=2$ or $3$. Choose $y$ in this orbit. The directed graph with arcs
+$(gx,gy)$, $g\in G$, has constant outdegree $s$ and the same
+indegree by counting arcs. Its incoming neighbours at $x$ form a
+$G_x$-orbit, necessarily the unique one of size $s$. Thus its arcs
+occur in opposite pairs. The resulting undirected graph is connected
+by primitivity. If $s=2$ it is a cycle and $G$ embeds in its
+dihedral automorphism group. If $s=3$, the orbit of length at least
+$5$ forces $n=9$, but a graph on nine vertices cannot have constant
+degree three. Both cases are impossible for the group under
+consideration. Hence $G$ is doubly transitive, which also forces
+solvability.
+
+For arbitrary $Q$ of order less than ten, we prove by induction on $|Q|$ that $\Inn(Q)$ is solvable. In the disconnected case each $G$-orbit $O$ is a proper subquandle. The subgroup $H_O=\langle R_x:x\in O\rangle$ is normal in $G$ and restricts onto $\Inn(O)$, which is solvable by induction. The kernel centralizes every $R_x$ with $x\in O$ and hence is central in $H_O$. Thus $H_O$ is solvable. The product of these finitely many solvable normal subgroups is $G$, so Proposition~\ref{grp:local} applies. The upper bound follows from Theorem~\ref{thm:klein-idem}.
+\end{proof}
+
+\subsection{Finite subgroups and finite subquandles}
+
+\begin{proposition}\label{prop:localfinite}
+Suppose every finite subgroup of $\Inn(Q)$ is solvable. Then $\qid(P)$ holds for every finite subquandle $P\subseteq Q$. If $Q$ is locally finite, that is, if every finite subset generates a finite subquandle, then $\qid(Q)$ holds.
+\end{proposition}
+\begin{proof}
+Let $H=\langle R_p:p\in P\rangle\le\Inn(Q)$, with translations acting on all of $Q$. Restriction maps $H$ onto $\Inn(P)$. If $h$ belongs to its kernel, then $hR_ph^{-1}=R_{h(p)}=R_p$ for each $p\in P$, so $h\in Z(H)$. Since $\Inn(P)$ is finite, $Z(H)$ has finite index in $H$.
+By Schur's theorem the derived subgroup $H'$ is therefore finite.
+The hypothesis on $\Inn(Q)$ makes $H'$ solvable. Since $H/H'$ is abelian,
+$H$ is solvable, as is its quotient $\Inn(P)$. Proposition~\ref{grp:local}
+now gives $\qid(P)$.
+
+If $Q$ is locally finite, the support of any nonzero idempotent in
+$\Z[Q]$ generates a finite subquandle $P$. The same element is a
+nonzero idempotent in $\Z[P]$, so its augmentation is one.
+\end{proof}
+
+Can local finiteness of $Q$ be omitted from Proposition~\ref{prop:localfinite}? Corollary~\ref{grp:main} gives finitely many normal generators, but their normal closure may be infinite. The quandle $C\cup D$ shows that $A_5\notin\mathcal U$. Is the inclusion $\mathcal C\subseteq\mathcal U$ strict?
+
+Elementary amenability of $\Inn(Q)$ is neither necessary nor sufficient for $\qid(Q)$. The finite group $\Inn(Q_{27})\cong A_5$ is elementary amenable, and Lemma~\ref{lem:inn-Q27-notK} gives a counterexample in $\Z[Q_{27}]$. Conversely, the free group $F$ of rank two is residually solvable, so Proposition~\ref{grp:local} gives $\qid(\Conj(F))$. Its inner group is $F/Z(F)\cong F$, which is nonamenable.
+
+\subsection{Torsion in the inner group}
+The finite counterexamples above have nontrivial finite inner groups. To obtain a counterexample in which each right translation has infinite order, take $X=Q_{24}\times P$, where $P$ is the trefoil quandle of Proposition~\ref{prop:slopes}, with the operation on each factor as before. For each $p\in P$, the map $x\mapsto(x,p)$ embeds $Q_{24}$ as a subquandle, so the idempotent in~\eqref{eq:six} gives one of augmentation zero in $\Z[X]$. Given $p=[w]$, choose $v\in\Z^2$ with $\det(v,w)=1$. Then $\tau_w^n(v)=v+nw$, whose class differs from $[v]$ for every $n>0$. Hence $R_{(x,p)}=(R_x,R_p)$ has infinite order for every $(x,p)\in X$.
+
+An element of order $7$ in $\Inn(X)$ can be seen explicitly. Take $x=[(1,0)]$ and $y=[(3,0)]$ in $Q_{24}$. Then $R_y=R_x^2$, so $R_{(x,p)}R_{(y,p)}^{-1}=(R_x^{-1},1)$ has order $7$. The connected quandle $Q_2$ of Theorem~\ref{thm:connected-pair} has the same two features. Its right translations are conjugate to $h_{t_0} b$, whose projective action is represented by $AB^{-1}$. This matrix has trace $2\sqrt2>2$ and hence has infinite projective order. Its inner group contains $H_{t_0}$.
+
+Does there exist a quandle $Q$ for which $\Inn(Q)$ is torsion-free and $\qid(Q)$ fails? By Proposition~\ref{prop:localfinite}, the support of any counterexample in $\Z[Q]$ would have to generate an infinite subquandle. Equivalently, one may ask whether $\qid(\Conj(H))$ can fail for a finitely generated torsion-free group $H$. By Lemma~\ref{lem:translate}, the translation map sends a nonzero idempotent of augmentation zero to one in $\Z[\Conj(\Inn(Q))]$. Its support generates a finitely generated subgroup $H\le\Inn(Q)$, and the same element belongs to $\Z[\Conj(H)]$. The converse follows from Theorem~\ref{thm:universal} applied to $H$.
+\begin{thebibliography}{BCLWY21}
+\fontsize{8}{9.6}\selectfont
+
+
+\bibitem[AK26]{AK}
+K.~Arai and R.~Kai,
+\emph{Detecting non-admissibility of quandles via colorings},
+\href{https://arxiv.org/abs/2603.29320v1}{arXiv:2603.29320v1} (2026).
+
+\bibitem[BE26]{BE}
+V.~Bardakov and M.~Elhamdadi,
+\emph{Idempotents and powers of ideals in quandle rings},
+\href{https://arxiv.org/abs/2601.07057v3}{arXiv:2601.07057v3} (2026),
+to appear in Arabian J. Math.
+
+\bibitem[BES25]{BES}
+V.~Bardakov, M.~Elhamdadi and M.~Singh,
+\emph{Yang--Baxter equation and related algebraic structures},
+\href{https://arxiv.org/abs/2506.23175v1}{arXiv:2506.23175v1} (2025).
+
+\bibitem[BPS19]{BPS}
+V.~G.~Bardakov, I.~B.~S.~Passi and M.~Singh,
+\href{https://doi.org/10.1142/S0219498819501573}{\emph{Quandle rings}},
+J. Algebra Appl. \textbf{18} (2019), no.~8, 1950157.
+
+\bibitem[BPS22]{BPSzero}
+V.~G.~Bardakov, I.~B.~S.~Passi and M.~Singh,
+\href{https://doi.org/10.18910/88489}{\emph{Zero-divisors and idempotents in quandle rings}},
+Osaka J. Math. \textbf{59} (2022), 611--637.
+
+\bibitem[BS26]{BardakovSangare}
+V.~G.~Bardakov and B.~Sangare,
+\emph{Constructions and automorphisms of quandles},
+\href{https://arxiv.org/abs/2610.18676v1}{arXiv:2610.18676v1} (2026).
+
+\bibitem[BS21]{BS}
+M.~Bonatto and D.~Stanovsk\'y,
+\href{https://doi.org/10.2969/jmsj/83168316}{\emph{Commutator theory for racks and quandles}},
+J. Math. Soc. Japan \textbf{73} (2021), no.~1, 41--75.
+
+\bibitem[BCLWY21]{Braun}
+T.~Braun, C.~Crotwell, A.~Liu, P.~Weston and D.~N.~Yetter,
+\href{https://doi.org/10.2140/involve.2021.14.53}{\emph{Factorizations of surjective maps of connected quandles}},
+Involve \textbf{14} (2021), no.~1, 53--64.
+
+\bibitem[EMR12]{EMR}
+M.~Elhamdadi, J.~MacQuarrie and R.~Restrepo,
+\href{https://doi.org/10.1142/S0219498812500089}{\emph{Automorphism groups of quandles}},
+J. Algebra Appl. \textbf{11} (2012), 1250008.
+
+\bibitem[ENS23]{ENS}
+M.~Elhamdadi, B.~Nunez and M.~Singh,
+\href{https://doi.org/10.1016/j.jpaa.2023.107400}{\emph{Enhancements of link colorings via idempotents of quandle rings}},
+J. Pure Appl. Algebra \textbf{227} (2023), no.~10, 107400.
+
+\bibitem[ENSS23]{ENSS}
+M.~Elhamdadi, B.~Nunez, M.~Singh and D.~Swain,
+\href{https://doi.org/10.1142/S0129167X23500118}{\emph{Idempotents, free products and quandle coverings}},
+Int. J. Math. \textbf{34} (2023), no.~3, 2350011.
+
+\bibitem[ETV26]{ETV}
+M.~Elhamdadi, L.~Ta and B.~Virgin,
+\emph{Fourier analysis and idempotents in quandle algebras},
+\href{https://arxiv.org/abs/2609.03799}{arXiv:2609.03799} (2026).
+
+\bibitem[Elk99]{Elkies}
+N.~D.~Elkies,
+\href{https://library.slmath.org/books/Book35/files/elkies.pdf}{\emph{The Klein quartic in number theory}},
+in S.~Levy (ed.), \emph{The Eightfold Way: The Beauty of Klein's Quartic Curve},
+MSRI Publ. \textbf{35}, Cambridge University Press, 1999, 51--101.
+
+\bibitem[FR92]{Fenn}
+R.~Fenn and C.~Rourke,
+\href{https://doi.org/10.1142/S0218216592000203}{\emph{Racks and links in codimension two}},
+J. Knot Theory Ramifications \textbf{1} (1992), 343--406.
+
+\bibitem[HSV16]{HSV}
+A.~Hulpke, D.~Stanovsk\'y and P.~Vojt\v{e}chovsk\'y,
+\href{https://doi.org/10.1016/j.jpaa.2015.07.014}{\emph{Connected quandles and transitive groups}},
+J. Pure Appl. Algebra \textbf{220} (2016), 735--758.
+
+\bibitem[Ino23]{Inoue}
+A.~Inoue,
+\href{https://doi.org/10.18910/92410}{\emph{The knot quandle of the twist-spun trefoil is a central extension of a Schl\"afli quandle}},
+Osaka J. Math. \textbf{60} (2023), 597--611.
+
+\bibitem[ISS21]{ISS}
+I.~Ivrissimtzis, D.~Singerman and J.~Strudwick,
+\href{https://doi.org/10.26493/1855-3974.2046.cb6}{\emph{From Farey fractions to the Klein quartic and beyond}},
+Ars Math. Contemp. \textbf{20} (2021), 37--50.
+
+\bibitem[Jab26]{Jab}
+M.~Jab{\l}onowski,
+\href{https://mat.ug.edu.pl/~mjablon/view_MJ11.pdf}{\emph{A counterexample to the semi-latin idempotent conjecture for quandle rings}},
+manuscript dated 27 August 2026.
+
+\bibitem[Joy82]{Joyce}
+D.~Joyce,
+\href{https://doi.org/10.1016/0022-4049(82)90077-9}{\emph{A classifying invariant of knots, the knot quandle}},
+J. Pure Appl. Algebra \textbf{23} (1982), 37--65.
+
+\bibitem[KSS26]{KSS}
+P.~Kapari, D.~Saraf and M.~Singh,
+\emph{Dehn quandles of surfaces and their bounded cohomology},
+\href{https://arxiv.org/abs/2602.17661v2}{arXiv:2602.17661v2} (2026).
+
+\bibitem[KW99]{KW}
+H.~Karcher and M.~Weber,
+\href{https://library.slmath.org/books/Book35/files/karcher.pdf}{\emph{The geometry of Klein's Riemann surface}},
+in S.~Levy (ed.), \emph{The Eightfold Way: The Beauty of Klein's Quartic Curve},
+MSRI Publ. \textbf{35}, Cambridge University Press, 1999, 9--49.
+
+\bibitem[KS26]{KS}
+D.~Kaur and P.~Singh,
+\emph{A note on idempotents in quandle rings},
+\href{https://arxiv.org/abs/2609.09183}{arXiv:2609.09183} (2026).
+
+\bibitem[Kir94]{Kiraly}
+B.~Kir\'aly,
+\href{https://publi.math.unideb.hu/paper/177/download/10_5486_PMD_1994_1415.pdf}{\emph{The residual nilpotency of the augmentation ideal}},
+Publ. Math. Debrecen \textbf{45} (1994), no.~1--2, 133--144.
+
+\bibitem[Mat82]{Matveev}
+S.~V.~Matveev,
+\href{https://www.mathnet.ru/eng/sm2837}{\emph{Distributive groupoids in knot theory}},
+Mat. Sb. (N.S.) \textbf{119(161)} (1982), 78--88 (in Russian).
+English translation, \href{https://doi.org/10.1070/SM1984v047n01ABEH002630}{Math. USSR-Sb. \textbf{47} (1984), 73--83}.
+
+\bibitem[NN08]{NN}
+E.~A.~Navas and S.~Nelson,
+\href{https://doi.org/10.18910/8348}{\emph{On symplectic quandles}},
+Osaka J. Math. \textbf{45} (2008), no.~4, 973--985.
+
+\bibitem[NP09]{NP}
+M.~Niebrzydowski and J.~H.~Przytycki,
+\href{https://arxiv.org/abs/0805.2743}{\emph{The quandle of the trefoil knot as the Dehn quandle of the torus}},
+Osaka J. Math. \textbf{46} (2009), 645--659.
+
+\bibitem[Oin24]{Kap}
+J.~\"Oinert,
+\href{https://doi.org/10.1515/jgth-2023-0110}{\emph{Units, zero-divisors and idempotents in rings graded by torsion-free groups}},
+J. Group Theory \textbf{27} (2024), 789--811.
+
+\bibitem[Pas79]{Passi}
+I.~B.~S.~Passi,
+\href{https://doi.org/10.1007/BFb0067186}{\emph{Group Rings and Their Augmentation Ideals}},
+Lecture Notes in Math., vol.~715, Springer-Verlag, Berlin--Heidelberg, 1979.
+
+\bibitem[ST26]{ST}
+B.~Sangare and L.~Ta,
+\emph{Idempotents, automorphism groups, and commutator widths of quandle algebras},
+\href{https://arxiv.org/abs/2608.01550v2}{arXiv:2608.01550v2} (2026).
+
+\bibitem[St01]{Stein}
+A.~Stein,
+\href{https://doi.org/10.1006/jabr.2000.8684}{\emph{A conjugacy class as a transversal in a finite group}},
+J. Algebra \textbf{239} (2001), no.~1, 365--390.
+
+\bibitem[Ta26]{Ta}
+L.~Ta,
+\emph{The zero divisor and augmentation conjectures for medial quandle rings},
+\href{https://arxiv.org/abs/2610.20306v1}{arXiv:2610.20306v1} (2026).
+
+\bibitem[Tad24]{Tada}
+Y.~Tada,
+\href{https://doi.org/10.32917/h2022017}{\emph{On categories of faithful quandles with surjective or injective quandle homomorphisms}},
+Hiroshima Math. J. \textbf{54} (2024), no.~1, 61--86.
+
+\bibitem[Zha26]{Zhang}
+Z.-L.~Zhang,
+\emph{Group-ring methods for Alexander quandle rings},
+\href{https://arxiv.org/abs/2610.08204}{arXiv:2610.08204} (2026).
+\end{thebibliography}
+\end{document}
